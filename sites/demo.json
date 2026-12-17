@@ -1,0 +1,77 @@
+{
+  "business_type": "dining",
+  "name": "食堂カフェ びより（デモ）",
+  "name_en": "Cafe Biyori (Demo)",
+  "app_short_name": "びよりDemo",
+  "area_name": "鎌倉",
+  "area_name_en": "Kamakura",
+  "city_name_en": "Kamakura",
+  "address": "神奈川県鎌倉市（サンプル店舗）",
+  "lat": 35.3192,
+  "lon": 139.5467,
+  "tel": "",
+  "email": "",
+  "homepage_url": "",
+  "line_official_url": "",
+  "note_title": "店主のひと言",
+  "note_title_en": "Owner's Note",
+  "owner_token_hash": "",
+  "mobile_options": {
+    "ja_show_tel": false,
+    "ja_show_email": false,
+    "en_hide_tel": true,
+    "en_show_email": false,
+    "show_hp": false,
+    "show_qr_card": true,
+    "show_en_toggle": true
+  },
+  "jma_area": {
+    "office_code": "140000",
+    "city_code": "1420400",
+    "city_name": "鎌倉市",
+    "pref": "神奈川県"
+  },
+  "dining_info": {
+    "enabled": true,
+    "auto_confirm": true,
+    "require_turnstile": true,
+    "min_days_before": 1,
+    "cutoff_hour": 24,
+    "max_days_ahead": 30,
+    "owner_days_ahead": 180,
+    "schedule": {
+      "closed_weekdays": [1],
+      "dinner_only_weekdays": [2],
+      "holiday_open": true,
+      "holiday_substitute_closed": true
+    },
+    "seats": {
+      "counter_max_seats": 4,
+      "counter_max_party": 2,
+      "table_max_units": 3,
+      "table_unit_capacity": 4,
+      "web_max_party": 8
+    },
+    "slots": [
+      { "id": "lunch",    "label": "昼 12:00〜14:00",   "label_en": "Lunch 12:00-14:00",    "short": "昼 12:00", "period": "lunch"  },
+      { "id": "dinner_1", "label": "夜① 18:00〜20:30", "label_en": "Dinner 1 18:00-20:30", "short": "夜 18:00", "period": "dinner" },
+      { "id": "dinner_2", "label": "夜② 20:45〜22:30", "label_en": "Dinner 2 20:45-22:30", "short": "夜 20:45", "period": "dinner" }
+    ],
+    "courses": [
+      { "id": "seat_only", "label": "お席のみ（当日ご注文）",          "label_en": "Seat Only (Order on arrival)",  "price": 0,    "periods": ["lunch", "dinner"] },
+      { "id": "course_a",  "label": "季節の小さなおまかせ（¥3,800）", "label_en": "Seasonal Dinner Course (¥3,800)", "price": 3800, "periods": ["dinner"] }
+    ],
+    "drinks": [
+      { "id": "drink_none", "label": "飲み放題なし（単品注文）",     "label_en": "No All-You-Can-Drink",         "price": 0,    "periods": ["lunch", "dinner"] },
+      { "id": "drink_2h",   "label": "2時間飲み放題（¥2,000）",      "label_en": "2h All-You-Can-Drink (¥2,000)", "price": 2000, "periods": ["dinner"] }
+    ],
+    "notice_text": "・こちらは公開デモ店舗です。お気軽に予約カレンダーの操作をお試しください。",
+    "notice_text_en": "• This is a live demo store. Feel free to explore the reservation calendar."
+  },
+  "quick_stamps": [
+    { "label": "🍽️ 本日営業中！",   "text": "本日も元気に営業しております！ご来店お待ちしております。" },
+    { "label": "☕ 焼きたておやつ",  "text": "午後のコーヒーに合う焼き菓子がちょうど焼き上がりました！" },
+    { "label": "📞 今夜お席あり",    "text": "今夜のお席はまだ余裕があります！お仕事帰りの一杯も大歓迎です。" },
+    { "label": "🌙 ゆっくり営業中",  "text": "今夜も静かに営業しています。ふらっとお立ち寄りください。" }
+  ]
+}

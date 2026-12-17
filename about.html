@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F5EF" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>biyori for Dining — For neighborhood cafes, diners, and everyday tables</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #F7F5EF;
+      --paper: #FFFFFF;
+      --ink: #172337;
+      --ink-sub: #475569;
+      --ink-muted: #78716C;
+      --accent: #D95A32;
+      --line: #E2DBD0;
+      --soft-tint: #EFECE3;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.8;
+    }
+    .top-bar {
+      height: 3px;
+      background: var(--accent);
+      width: 100%;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 20px 56px;
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-sub);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+      background: var(--paper);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* ヒーロー */
+    .hero {
+      text-align: center;
+      padding: 14px 8px 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 30px;
+    }
+    .brand-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 18px rgba(23, 35, 55, 0.08);
+      display: block;
+      margin: 0 auto 14px;
+      background: var(--bg);
+    }
+    .origin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background: var(--soft-tint);
+      border: 1px solid var(--line);
+      color: var(--ink-sub);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .origin-chip:hover {
+      background: var(--paper);
+      border-color: var(--ink-sub);
+      color: var(--ink);
+    }
+    .origin-chip img {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      display: block;
+    }
+    .brand-name {
+      margin: 0;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .brand-ed {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      vertical-align: middle;
+    }
+    .brand-ruby {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.12em;
+      margin-top: 4px;
+    }
+    .accent-rule {
+      width: 34px;
+      height: 2.5px;
+      background: var(--accent);
+      border-radius: 999px;
+      margin: 16px auto;
+    }
+    .tagline {
+      margin: 0 auto;
+      max-width: 520px;
+      font-size: clamp(0.98rem, 3.6vw, 1.08rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    section { margin-bottom: 34px; }
+    .sec-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    p {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      color: var(--ink-sub);
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .story-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 10px rgba(23, 35, 55, 0.03);
+    }
+    .story-box p {
+      color: var(--ink);
+      font-size: 0.95rem;
+      line-height: 1.9;
+    }
+
+    .list-grid { display: flex; flex-direction: column; gap: 12px; }
+    .item-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 17px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .item-num {
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .item-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 4px;
+      line-height: 1.4;
+    }
+    .item-desc {
+      font-size: 0.86rem;
+      color: var(--ink-sub);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .views-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .views-grid { grid-template-columns: 1fr; }
+    }
+    .view-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .view-path {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--soft-tint);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .view-title { font-size: 0.9rem; font-weight: 800; color: var(--ink); margin: 0 0 5px; }
+    .view-desc { font-size: 0.8rem; color: var(--ink-sub); margin: 0; line-height: 1.55; }
+
+    .oss-box {
+      background: #172337;
+      color: #F7F5EF;
+      border-radius: 14px;
+      padding: 22px 20px;
+    }
+    .oss-box .sec-kicker { color: #F4B183; }
+    .oss-box h2 { color: #F7F5EF; }
+    .oss-box p { color: #CBD5E1; font-size: 0.88rem; }
+    .oss-meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 16px; }
+    .oss-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #F7F5EF;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .oss-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+    .oss-cta:hover { opacity: 0.92; }
+    .asis-note {
+      margin-top: 16px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.76rem;
+      color: #94A3B8;
+      line-height: 1.65;
+    }
+
+    .family-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 460px;
+      margin: -6px auto 22px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink-sub);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .family-bar:hover { background: var(--paper); border-color: var(--ink-sub); color: var(--ink); }
+    .family-pair { display: flex; align-items: center; flex: 0 0 auto; }
+    .family-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: block;
+      transition: transform 0.15s ease;
+    }
+    .family-icon.is-current { border: 1.5px solid var(--accent); box-shadow: 0 0 0 2px rgba(217, 90, 50, 0.12); }
+    .family-icon.is-target { opacity: 0.92; }
+    .family-bar:hover .family-icon.is-target { opacity: 1; transform: translateY(-1px); }
+    .family-dash { width: 12px; height: 0; border-top: 1.5px dotted var(--ink-muted); margin: 0 4px; opacity: 0.65; }
+    .family-text { min-width: 0; flex: 1; line-height: 1.4; }
+    .family-kicker { font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.04em; }
+    .family-title { font-size: 0.8rem; font-weight: 700; color: var(--ink); margin-top: 1px; }
+    .family-arrow { flex: 0 0 auto; font-size: 0.85rem; color: var(--ink-muted); transition: transform 0.15s ease, color 0.15s ease; }
+    .family-bar:hover .family-arrow { transform: translateX(2px); color: var(--accent); }
+
+    .footer {
+      text-align: center;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      line-height: 1.75;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+  <main class="wrap" id="app"></main>
+
+<script>
+const GITHUB_REPO_URL = "https://github.com/biyori-lodge/biyori-dining";
+const ORIGIN_ABOUT_URL = "https://biyori.pages.dev/about/";
+const LODGE_ICON = "/icon-lodge.png";
+const DINING_ICON = "/icon-192.png";
+
+const LANG_KEY = "pw_lang_v1";
+
+function detectLang() {
+  const qp = new URLSearchParams(location.search).get("lang");
+  if (qp === "en" || qp === "ja") return qp;
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === "en" || saved === "ja") return saved;
+  } catch (_) {}
+  const nav = String(navigator.language || "ja").toLowerCase();
+  return nav.startsWith("ja") ? "ja" : "en";
+}
+
+let lang = detectLang();
+
+const CONTENT = {
+  ja: {
+    title: "biyori for Dining — 日常の第2のダイニングを、そっと支える予約と案内の道具",
+    back: "← 前の画面へ戻る",
+    toggle: "English",
+    ruby: "びより・ダイニング  /  everyday second dining",
+    tagline: "「ふらっと行きたい」と足が向く、日常の第2のダイニングがずっと続くように。",
+    storyKicker: "Story",
+    storyTitle: "「第二の帰る場所」から、「日常の第2のダイニング」へ",
+    storyParas: [
+      "雪山の小さな宿の「おかえりなさい」を守るために生まれた biyori の思想を、暮らしのすぐそばにある小さな個人カフェや食堂のために仕立て直した姉妹版です。",
+      "街の小さなお店は、お腹を満たすだけの場所ではなく、気負わず立ち寄れる「日常の第2のダイニング」です。けれど現場では、仕込みや調理の手を止める電話予約や、グルメサイトの送客手数料、星評価の窮屈さが、一人の店主の肩に重くのしかかっています。",
+      "ホスト（店主）とゲスト（お客さま）が対等な立場で気持ちよく交わり、お出かけ前の天気チェックから席の予約、そして食事を終えたあとの帰宅ルートまでを静かに支える――。そんな、お店の黒板の横にそっと置ける小さな道具を目指しました。"
+    ],
+    philKicker: "Philosophy",
+    philTitle: "biyori for Dining が大切にしている、3つの引き算",
+    phils: [
+      [
+        "01",
+        "ホストとゲストは対等、仕組みは黒子",
+        "広告も、星評価も、クーポン合戦も、1名ごとの送客手数料もありません。会員登録やアプリ導入も不要で、お店と常連さんがまっすぐ繋がる静かな玄関先になります。"
+      ],
+      [
+        "02",
+        "書かない日は消える、ふらっと足が向く「ひと言」",
+        "忙しい日は無理に書かなくて大丈夫。投稿がない日は枠ごと静かに消えるため義務感やSNS疲れを生みません。逆に、仕込みの合間に10秒だけ書かれた店主の肉声に触れたとき、お客さまはふらっと足が向いてしまいます。"
+      ],
+      [
+        "03",
+        "お出かけから帰宅までを、維持費ほぼ0円で",
+        "普段は1行に折りたたまれた天気、お店へのルート、シンプルな席予約、端末内だけに保存される1タップ帰宅ルート、そしてサーバー側で復号できないE2EE常連カルテをひとつに。AI機能もデフォルトOFFで、固定費ほぼ0円で長く続けられます。"
+      ]
+    ],
+    viewsKicker: "Structure",
+    viewsTitle: "1つの設定ファイルで動く、2つの画面",
+    views: [
+      [
+        "/p/{slug}/",
+        "お客様スマホ用",
+        "席の予約、店主のひと言、1行折りたたみの天気、お店へ＆1タップ帰宅ルート、公式LINEボタンやオフラインQRを1画面に。"
+      ],
+      [
+        "/owner/{slug}/",
+        "店主の店舗管理（予約＋10秒ひと言）",
+        "ID・パスワード不要。専用QRをホーム画面に置くだけで、予約一覧・1タップ臨時休業＆臨時営業・電話入力・E2EE常連カルテ・10秒ひと言までスマホで完結します。"
+      ]
+    ],
+    ossKicker: "Open Source",
+    ossTitle: "街の小さなお店と、その灯りを守りたいエンジニアへ",
+    ossParas: [
+      "biyori for Dining のフロントエンドとエッジAPIは、小さな個人飲食店が手数料に縛られず自前の予約と案内を持てるよう、誰でも自由に導入・改変できるオープンソースとして公開しています。",
+      "Cloudflare Pages と KV（無料枠あり）に設置し、店舗のJSONファイルを1枚置くだけでビルド不要で動きます。身近にある大切なお店のために、どうか自由に役立ててください。"
+    ],
+    ossPills: ["AGPL-3.0 License", "Zero Commission", "Cloudflare Pages + KV", "E2EE / No Tracking"],
+    ossBtn: "GitHub リポジトリを見る ↗",
+    asis: "※ 本ソフトウェアは完全無料・無保証（AS-IS）で提供されます。個人の余暇から生まれた小さな道具のため、個別の導入代行や動作サポートは行っておりません。アクセス解析やCookieによる追跡は一切行わず、お客様の帰宅先設定も端末内のみに保存されます。",
+    originPill: "原点：biyori（小さな宿向け）",
+    siblingKicker: "ORIGIN",
+    siblingText: "小さな宿向け「biyori」の物語を見る",
+    footer: "Weather forecast: MET Norway  /  Japan Warnings: JMA<br>biyori for Dining — Keep the neighborhood table warm."
+  },
+  en: {
+    title: "biyori for Dining — A quiet booking & companion tool for small independent cafes and diners",
+    back: "← Back",
+    toggle: "日本語",
+    ruby: "biyori for Dining  —  your everyday second dining room",
+    tagline: "A small, gentle tool to help the neighborhood cafes and diners we love stay open—without commissions or noise.",
+    storyKicker: "Story",
+    storyTitle: "From a second home in the mountains to an everyday second dining room",
+    storyParas: [
+      "Born as a sister edition to biyori—originally crafted for small mountain lodges—this tool brings the same quiet philosophy to independent neighborhood cafes, bistros, and family-run diners.",
+      "A beloved local spot is more than a place to eat; it is an everyday second dining room. Yet behind the counter, solo owners juggle cooking, prep, ringing phones, portal commissions per guest, and the pressure of star ratings.",
+      "biyori for Dining supports an equal, human relationship between host and guest—quietly accompanying the whole outing from checking the weather before stepping out, booking a table, to a 1-tap route home after a warm meal."
+    ],
+    philKicker: "Philosophy",
+    philTitle: "Three principles of subtractive design",
+    phils: [
+      [
+        "01",
+        "Hosts and guests as equals; technology stays backstage",
+        "No ads, no star ratings, no coupon wars, and zero per-seat portal commissions. No accounts or app installs—just a direct, uncluttered doorway to the shop."
+      ],
+      [
+        "02",
+        "A host's note that vanishes on busy days—and beckons on quiet ones",
+        "On hectic days, owners never have to post; the note box disappears cleanly with zero guilt. When they do share a 10-second chalkboard note, regulars naturally feel drawn to drop by."
+      ],
+      [
+        "03",
+        "From stepping out to heading home, at near-zero cost",
+        "Compact weather folded into a single line, directions to the shop, simple table booking, an on-device 1-tap route home, and zero-knowledge E2EE regular guest notes. AI stays OFF by default so small shops can run it for years with zero monthly fees."
+      ]
+    ],
+    viewsKicker: "Structure",
+    viewsTitle: "Two views powered by a single JSON file",
+    views: [
+      [
+        "/p/{slug}/",
+        "Guest Mobile Page",
+        "Simple table booking, today's host note, folded local weather, 1-tap directions to the shop and back home, plus offline QR sharing."
+      ],
+      [
+        "/owner/{slug}/",
+        "Owner Board (Bookings & 10-Sec Note)",
+        "No login screens. Bookmark a private QR once to manage bookings, toggle special open/closed days, look up regulars via E2EE notes, and post quick chalkboard updates."
+      ]
+    ],
+    ossKicker: "Open Source",
+    ossTitle: "For independent eateries and engineers who care about them",
+    ossParas: [
+      "The web app and edge APIs of biyori for Dining are shared as open-source software so small cafes and diners can host their own commission-free booking and daily board.",
+      "Deploy to Cloudflare Pages with KV (free tiers available) and add a single store JSON file—no build pipeline required. Feel free to adapt it for your favorite neighborhood spot."
+    ],
+    ossPills: ["AGPL-3.0 License", "Zero Commission", "Cloudflare Pages + KV", "E2EE / No Tracking"],
+    ossBtn: "View on GitHub ↗",
+    asis: "Provided completely free and AS-IS without warranty or individual support. Built with privacy first: no analytics trackers, no cookies, and saved guest destinations stay strictly inside the guest's own device.",
+    originPill: "From biyori for small lodges",
+    siblingKicker: "ORIGIN",
+    siblingText: "Read the original biyori story",
+    footer: "Weather forecast: MET Norway  /  Japan Warnings: JMA<br>biyori for Dining — Keep the neighborhood table warm."
+  }
+};
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+}
+
+function render() {
+  const c = CONTENT[lang] || CONTENT.ja;
+  document.documentElement.lang = lang;
+  document.title = c.title;
+
+  const canBack = history.length > 1;
+  const backHtml = canBack
+    ? `<button type="button" class="nav-btn" id="btnBack">${esc(c.back)}</button>`
+    : `<span></span>`;
+  const originHref = `${ORIGIN_ABOUT_URL}?lang=${encodeURIComponent(lang)}`;
+
+  document.getElementById("app").innerHTML = `
+    <div class="nav-row">
+      ${backHtml}
+      <button type="button" class="nav-btn" id="btnLang">🌐 ${esc(c.toggle)}</button>
+    </div>
+
+    <header class="hero">
+      <img class="brand-icon" src="${esc(DINING_ICON)}" alt="biyori for Dining" onerror="this.style.display='none'" />
+      <h1 class="brand-name">biyori<span class="brand-ed">for Dining</span></h1>
+      <div class="brand-ruby">${esc(c.ruby)}</div>
+      <div class="accent-rule"></div>
+      <p class="tagline">${esc(c.tagline)}</p>
+      <a class="origin-chip" href="${esc(originHref)}" target="_blank" rel="noopener noreferrer">
+        <img src="${esc(LODGE_ICON)}" alt="" onerror="this.style.display='none'" />
+        <span>${esc(c.originPill)}</span>
+      </a>
+    </header>
+
+    <section>
+      <div class="sec-kicker">${esc(c.storyKicker)}</div>
+      <h2>${esc(c.storyTitle)}</h2>
+      <div class="story-box">
+        ${c.storyParas.map((t) => `<p>${esc(t)}</p>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-kicker">${esc(c.philKicker)}</div>
+      <h2>${esc(c.philTitle)}</h2>
+      <div class="list-grid">
+        ${c.phils.map(([num, ttl, desc]) => `
+          <div class="item-card">
+            <div class="item-num">${esc(num)}</div>
+            <div>
+              <h3 class="item-title">${esc(ttl)}</h3>
+              <p class="item-desc">${esc(desc)}</p>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-kicker">${esc(c.viewsKicker)}</div>
+      <h2>${esc(c.viewsTitle)}</h2>
+      <div class="views-grid">
+        ${c.views.map(([path, ttl, desc]) => `
+          <div class="view-card">
+            <div class="view-path">${esc(path)}</div>
+            <h3 class="view-title">${esc(ttl)}</h3>
+            <p class="view-desc">${esc(desc)}</p>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="oss-box">
+      <div class="sec-kicker">${esc(c.ossKicker)}</div>
+      <h2>${esc(c.ossTitle)}</h2>
+      ${c.ossParas.map((t) => `<p>${esc(t)}</p>`).join("")}
+      <div class="oss-meta">
+        ${c.ossPills.map((p) => `<span class="oss-pill">${esc(p)}</span>`).join("")}
+      </div>
+      <a class="oss-cta" href="${esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">${esc(c.ossBtn)}</a>
+      <div class="asis-note">${esc(c.asis)}</div>
+    </section>
+
+    <a class="family-bar" href="${esc(originHref)}" target="_blank" rel="noopener noreferrer">
+      <div class="family-pair" aria-hidden="true">
+        <img class="family-icon is-target" src="${esc(LODGE_ICON)}" alt="" onerror="this.style.display='none'" />
+        <span class="family-dash"></span>
+        <img class="family-icon is-current" src="${esc(DINING_ICON)}" alt="" onerror="this.style.display='none'" />
+      </div>
+      <div class="family-text">
+        <div class="family-kicker">${esc(c.siblingKicker)}</div>
+        <div class="family-title">${esc(c.siblingText)}</div>
+      </div>
+      <span class="family-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <footer class="footer">${c.footer}</footer>
+  `;
+
+  const btnBack = document.getElementById("btnBack");
+  if (btnBack) btnBack.onclick = () => history.back();
+
+  document.getElementById("btnLang").onclick = () => {
+    lang = lang === "ja" ? "en" : "ja";
+    try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+    render();
+  };
+}
+
+render();
+</script>
+</body>
+</html>

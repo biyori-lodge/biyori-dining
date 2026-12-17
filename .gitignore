@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+.env
+.dev.vars
+.wrangler/
+node_modules/
+docs/*.mp4

@@ -1,0 +1,69 @@
+{
+  "business_type": "dining",
+  "name": "Bistro Biyori (Global Demo)",
+  "name_en": "Bistro Biyori (Global Demo)",
+  "app_short_name": "Biyori Demo",
+  "area_name": "Portland, OR",
+  "area_name_en": "Portland, OR",
+  "address": "Portland, Oregon (Demo Store)",
+  "lat": 45.5231,
+  "lon": -122.6765,
+  "tel": "",
+  "email": "",
+  "homepage_url": "",
+  "line_official_url": "",
+  "note_title": "Owner's Note",
+  "note_title_en": "Owner's Note",
+  "owner_token_hash": "",
+  "mobile_options": {
+    "ja_show_tel": false,
+    "ja_show_email": false,
+    "en_hide_tel": true,
+    "en_show_email": false,
+    "show_hp": false,
+    "show_qr_card": true,
+    "show_en_toggle": true
+  },
+  "jma_area": {},
+  "dining_info": {
+    "enabled": true,
+    "auto_confirm": true,
+    "require_turnstile": true,
+    "min_days_before": 1,
+    "cutoff_hour": 24,
+    "max_days_ahead": 30,
+    "owner_days_ahead": 180,
+    "schedule": {
+      "closed_weekdays": [1],
+      "dinner_only_weekdays": [],
+      "holiday_open": false,
+      "holiday_substitute_closed": false
+    },
+    "seats": {
+      "counter_max_seats": 6,
+      "counter_max_party": 2,
+      "table_max_units": 4,
+      "table_unit_capacity": 4,
+      "web_max_party": 8
+    },
+    "slots": [
+      { "id": "lunch",    "label": "Lunch 12:00-14:00",    "label_en": "Lunch 12:00-14:00",    "short": "12:00", "period": "lunch"  },
+      { "id": "dinner_1", "label": "Dinner 1 18:00-20:00", "label_en": "Dinner 1 18:00-20:00", "short": "18:00", "period": "dinner" },
+      { "id": "dinner_2", "label": "Dinner 2 20:15-22:30", "label_en": "Dinner 2 20:15-22:30", "short": "20:15", "period": "dinner" }
+    ],
+    "courses": [
+      { "id": "seat_only", "label": "Seat Only (Order from menu)", "label_en": "Seat Only (Order from menu)", "price": 0, "periods": ["lunch", "dinner"] }
+    ],
+    "drinks": [
+      { "id": "drink_none", "label": "Standard Drinks", "label_en": "Standard Drinks", "price": 0, "periods": ["lunch", "dinner"] }
+    ],
+    "notice_text": "• Public demo storefront. Try booking or canceling a sample table anytime.",
+    "notice_text_en": "• Public demo storefront. Try booking or canceling a sample table anytime."
+  },
+  "quick_stamps": [
+    { "label": "🍽️ Open Today",      "text": "Kitchen is open today! Walk-ins and counter seats welcome." },
+    { "label": "☕ Fresh Bake",      "text": "Warm seasonal tarts just came out of the oven!" },
+    { "label": "🍷 Tables Tonight",  "text": "A few cozy tables are still open for tonight's dinner." },
+    { "label": "🌧️ Rainy Day Special", "text": "Hot soup of the day is simmering — drop by to warm up." }
+  ]
+}

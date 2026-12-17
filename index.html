@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1120" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>biyori for Dining</title>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --card: rgba(30, 41, 59, 0.86);
+      --card-dark: rgba(15, 23, 42, 0.92);
+      --border: rgba(148, 163, 184, 0.24);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 10px 10px 38px;
+      background-color: var(--bg);
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.6s ease;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.82) 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .hdr-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .fac-name { font-size: clamp(1.0rem, 4.1vw, 1.16rem); font-weight: 800; line-height: 1.25; min-width: 0; display: flex; align-items: center; gap: 8px; }
+    .fac-icon { width: 30px; height: 30px; border-radius: 7px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.35); background: #F7F5EF; }
+    .fac-sub { font-size: 0.74rem; color: #CBD5E1; margin-top: 3px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill { padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; color: #FFF; background: #D95A32; }
+    .btn-refresh, .btn-lang {
+      background: rgba(30, 41, 59, 0.9); color: #E2E8F0; border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px; padding: 7px 9px; min-height: 36px; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-lang { color: #7DD3FC; border-color: rgba(56, 189, 248, 0.45); }
+    .btn-refresh:active, .btn-lang:active { background: #334155; }
+
+    /* オフライン・キャッシュ表示バッジ */
+    .offline-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(217, 119, 6, 0.25); border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #FDE68A; border-radius: 8px; padding: 5px 10px;
+      font-size: 0.74rem; font-weight: 700; margin-bottom: 8px; width: 100%;
+    }
+
+    /* お出かけ＆帰宅アクションバー */
+    .nav-bar-main { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 6px; }
+    .nav-bar-sub { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; margin-bottom: 9px; }
+    .nav-split { display: flex; align-items: stretch; min-width: 0; }
+    .q-btn {
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      text-decoration: none; text-align: center; white-space: nowrap;
+      padding: 11px 8px; min-height: 44px; border-radius: 10px;
+      font-size: clamp(0.75rem, 3.2vw, 0.84rem); font-weight: 800; color: #F8FAFC;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    }
+    .q-btn:active { background: rgba(51, 65, 85, 0.9); transform: scale(0.99); }
+    .q-btn-sub { padding: 8px 6px; min-height: 36px; font-size: 0.74rem; font-weight: 700; }
+    .q-btn-book-jump {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.18));
+      border-color: rgba(251, 191, 36, 0.62); color: #FEF3C7; font-weight: 800;
+    }
+    .q-btn-route {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(14, 165, 233, 0.2));
+      border-color: rgba(56, 189, 248, 0.6); color: #E0F2FE;
+    }
+    .q-btn-home {
+      flex: 1 1 auto;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(5, 150, 105, 0.2));
+      border-color: rgba(52, 211, 153, 0.62); color: #D1FAE5;
+    }
+    .q-btn-home.unset { background: rgba(15, 23, 42, 0.76); border-color: rgba(148, 163, 184, 0.4); color: #E2E8F0; }
+    .q-btn-home.has-gear { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: 0; }
+    .q-btn-gear {
+      flex: 0 0 38px; display: flex; align-items: center; justify-content: center;
+      border-radius: 0 10px 10px 0;
+      border: 1px solid rgba(52, 211, 153, 0.62);
+      border-left: 1px solid rgba(52, 211, 153, 0.3);
+      background: rgba(6, 78, 59, 0.55); color: #A7F3D0;
+      font-size: 0.85rem; cursor: pointer;
+    }
+    .q-btn-gear:active { background: rgba(16, 185, 129, 0.45); }
+
+    /* 気象庁 警報・注意報帯 */
+    .warn-bar {
+      border-radius: 10px; padding: 8px 12px; margin-bottom: 9px;
+      font-size: 0.8rem; font-weight: 700; line-height: 1.4;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .warn-advisory { background: rgba(120, 53, 15, 0.88); border: 1px solid #FBBF24; color: #FFFBEB; }
+    .warn-warning  { background: rgba(127, 29, 29, 0.92); border: 1px solid #F87171; color: #FEF2F2; }
+    .warn-special  { background: rgba(88, 28, 135, 0.94); border: 1px solid #C084FC; color: #FAF5FF; }
+    .warn-danger   { background: rgba(112, 26, 117, 0.94); border: 1px solid #E879F9; color: #FDF4FF; }
+
+    /* 店主のひと言カード */
+    .note-card {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92) 0%, rgba(51, 65, 85, 0.84) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.48); border-left: 4px solid #FBBF24;
+      border-radius: 11px; padding: 10px 12px; margin-bottom: 10px; backdrop-filter: blur(6px);
+    }
+    .note-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .note-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(251, 191, 36, 0.18); color: #FDE68A;
+      border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 999px;
+      padding: 1px 8px; font-size: 0.72rem; font-weight: 800;
+    }
+    .note-ts { font-size: 0.71rem; color: #CBD5E1; white-space: nowrap; }
+    .note-main { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+    .note-body { font-size: 0.9rem; font-weight: 700; color: #FFFFFF; line-height: 1.45; word-break: break-word; min-width: 0; }
+    .btn-like {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px 10px; min-height: 34px; border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: rgba(15, 23, 42, 0.72); color: #FDE68A;
+      font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .btn-like.liked { background: rgba(251, 191, 36, 0.25); border-color: #FBBF24; color: #FEF3C7; }
+    .note-more-btn { margin-top: 6px; padding: 0; border: 0; background: transparent; color: #7DD3FC; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+    .note-log-list { margin-top: 7px; padding-top: 7px; border-top: 1px dashed rgba(148,163,184,0.3); display: flex; flex-direction: column; gap: 5px; }
+    .note-log-item { font-size: 0.78rem; color: #E2E8F0; line-height: 1.4; }
+    .note-log-ts { color: #94A3B8; font-size: 0.71rem; margin-right: 6px; }
+
+    /* モーダル共通 */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      display: none; align-items: flex-end; justify-content: center;
+      z-index: 200; padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.center-modal { align-items: center; }
+    .modal-sheet {
+      width: 100%; max-width: 520px; background: #0F172A;
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 16px;
+      padding: 16px; box-shadow: 0 -8px 28px rgba(0,0,0,0.55);
+    }
+    .modal-title { font-size: 1rem; font-weight: 800; margin: 0 0 6px; }
+    .modal-desc { font-size: 0.78rem; color: #CBD5E1; line-height: 1.5; margin: 0 0 10px; }
+    .modal-input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #475569; background: #1E293B; color: #FFFFFF; font-size: 1rem; margin-bottom: 8px; }
+    .modal-input:focus { outline: none; border-color: #38BDF8; }
+    .modal-privacy {
+      font-size: 0.72rem; color: #A7F3D0; background: rgba(6, 78, 59, 0.42);
+      border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 8px;
+      padding: 7px 10px; margin-bottom: 12px; line-height: 1.45;
+    }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
+    .m-btn { padding: 12px 10px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; border: 0; cursor: pointer; }
+    .m-btn-cancel { background: #1E293B; color: #CBD5E1; border: 1px solid #475569; }
+    .m-btn-save { background: #10B981; color: #022C22; }
+    .m-btn-clear {
+      margin-top: 8px; width: 100%; padding: 8px; border-radius: 8px;
+      background: transparent; border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FCA5A5; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* QRモーダル */
+    .qr-sheet {
+      width: 100%; max-width: 360px; background: #FFFFFF; color: #0F172A;
+      border-radius: 18px; padding: 18px 16px 16px; text-align: center;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.65);
+    }
+    .qr-sheet-title { font-size: 1.02rem; font-weight: 800; color: #0F172A; margin-bottom: 2px; }
+    .qr-sheet-sub { font-size: 0.76rem; color: #475569; margin-bottom: 12px; }
+    .qr-svg-wrap {
+      width: 248px; height: 248px; margin: 0 auto 10px; background: #FFFFFF;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      border: 1px solid #E2E8F0;
+    }
+    .qr-svg-wrap svg, .qr-svg-wrap img { width: 100%; height: 100%; display: block; border-radius: 10px; }
+    .qr-sheet-note { font-size: 0.74rem; color: #475569; line-height: 1.45; margin-bottom: 12px; }
+    .qr-close-btn { width: 100%; padding: 11px; border-radius: 10px; border: 0; background: #0F172A; color: #FFFFFF; font-size: 0.88rem; font-weight: 800; cursor: pointer; }
+
+    /* シェアカード */
+    .share-card {
+      background: rgba(15, 23, 42, 0.84); border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 12px; padding: 11px 12px; margin-top: 10px;
+    }
+    .share-title { font-size: 0.82rem; font-weight: 800; color: #E0F2FE; margin-bottom: 4px; }
+    .share-desc { font-size: 0.72rem; color: #94A3B8; line-height: 1.45; margin-bottom: 9px; }
+    .share-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .share-btn { padding: 10px 8px; min-height: 40px; border-radius: 9px; font-size: 0.78rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .share-btn-qr { background: #FFFFFF; color: #0F172A; border: 0; }
+    .share-btn-link { background: rgba(30, 41, 59, 0.92); color: #E2E8F0; border: 1px solid rgba(148, 163, 184, 0.4); }
+
+    /* カード・天気折りたたみ */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .hero-snow { background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 58, 138, 0.86) 100%); }
+    .hero-green { background: linear-gradient(135deg, rgba(6, 78, 59, 0.9) 0%, rgba(4, 120, 87, 0.86) 100%); }
+    .hero-date-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 0.78rem; color: #BAE6FD; font-weight: 700; }
+    .btn-today { background: rgba(15, 23, 42, 0.72); color: #F8FAFC; border: 1px solid rgba(186, 230, 253, 0.55); border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 8px; margin-bottom: 8px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; font-size: clamp(0.76rem, 3.2vw, 0.83rem); color: #E2E8F0; }
+    .sec-title { font-size: 0.88rem; font-weight: 700; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sec-hint { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+    .btn-av-reload {
+      background: rgba(15, 23, 42, 0.85); color: #CBD5E1;
+      border: 1px solid rgba(148, 163, 184, 0.38); border-radius: 6px;
+      padding: 2px 7px; min-height: 26px; font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; line-height: 1;
+    }
+    .btn-av-reload:active { background: #334155; }
+    .btn-av-reload:disabled { opacity: 0.55; cursor: wait; }
+    .chart-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--card-dark); border-radius: 8px; border: 1px solid #1E293B; padding: 4px 0; }
+
+    /* 10日間予報行 */
+    .day-row {
+      display: grid; grid-template-columns: minmax(70px, 84px) 28px minmax(42px, 1fr) minmax(54px, 64px) minmax(48px, 58px) 34px 12px;
+      align-items: center; gap: 3px; padding: 9px 5px;
+      border: 1px solid transparent; border-bottom: 1px solid rgba(148,163,184,0.14);
+      border-radius: 7px; font-size: clamp(0.73rem, 3.1vw, 0.8rem);
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+      -webkit-tap-highlight-color: rgba(56, 189, 248, 0.25);
+    }
+    .day-row:last-child { border-bottom-color: transparent; }
+    .day-row:active { background: rgba(56,189,248,0.16); }
+    .day-selected { background: rgba(56,189,248,0.18); border: 1px solid #38BDF8 !important; }
+    .day-date { font-weight: 700; white-space: nowrap; display: flex; align-items: center; gap: 3px; min-width: 0; }
+    .today-tag { font-size: 0.58rem; background: #0284C7; color: #FFF; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+    .day-sat { color: #93C5FD; }
+    .day-sun { color: #FCA5A5; }
+    .day-icon { font-size: 1.15rem; text-align: center; }
+    .day-desc { color: #CBD5E1; font-size: 0.72rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .day-temp { text-align: right; font-weight: 700; white-space: nowrap; }
+    .day-metric { text-align: right; color: var(--accent); font-weight: 700; font-size: 0.73rem; white-space: nowrap; }
+    .day-prob { text-align: right; color: #7DD3FC; font-size: 0.71rem; white-space: nowrap; }
+    .day-arrow { text-align: right; color: #64748B; font-weight: 700; font-size: 0.85rem; }
+    .day-selected .day-arrow { color: #38BDF8; }
+    @media (max-width: 360px) {
+      .day-row { grid-template-columns: 70px 26px 1fr 56px 48px 10px; }
+      .day-prob { display: none; }
+    }
+
+    /* 折りたたみ天気バー */
+    .weather-fold { margin-bottom: 10px; }
+    .weather-fold-sum {
+      list-style: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 12px; font-size: 0.8rem; font-weight: 700; color: #E2E8F0;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .weather-fold-sum::-webkit-details-marker { display: none; }
+    .wf-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .wf-arrow { font-size: 0.72rem; color: #7DD3FC; white-space: nowrap; flex-shrink: 0; }
+    .weather-fold[open] .weather-fold-sum { margin-bottom: 8px; border-color: rgba(56, 189, 248, 0.5); }
+    .weather-fold[open] .wf-arrow::before { content: "閉じる ▴"; }
+    .weather-fold:not([open]) .wf-arrow::before { content: "詳細 ▾"; }
+    html[lang="en"] .weather-fold[open] .wf-arrow::before { content: "Close ▴"; }
+    html[lang="en"] .weather-fold:not([open]) .wf-arrow::before { content: "Details ▾"; }
+
+    /* 下部CTA・フッター */
+    .cta-group { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .cta-btn { display: block; text-align: center; text-decoration: none; padding: 12px 14px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; }
+    .cta-tel { background: #0284C7; color: #FFF; }
+    .cta-mail { background: #0F766E; color: #FFF; }
+    .cta-hp { background: rgba(30, 41, 59, 0.9); color: #F8FAFC; border: 1px solid #475569; }
+    .footer-note { text-align: center; font-size: 0.71rem; color: var(--muted); margin-top: 14px; line-height: 1.6; }
+    .biyori-credit { text-align: center; margin-top: 10px; font-size: 0.68rem; letter-spacing: 0.04em; }
+    .biyori-credit a { color: rgba(148, 163, 184, 0.68); text-decoration: none; font-weight: 600; }
+    .biyori-credit a:hover { color: #CBD5E1; }
+    .err-box { background: #450A0A; border: 1px solid #EF4444; color: #FECACA; padding: 14px; border-radius: 10px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <div class="card" style="text-align:center; padding:32px; color:#94A3B8;">Loading...</div>
+  </div>
+
+  <!-- 自宅・次の目的地登録ボトムシート -->
+  <div class="modal-backdrop" id="homeModal" role="dialog" aria-modal="true" aria-labelledby="homeModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-title" id="homeModalTitle"></div>
+      <p class="modal-desc" id="homeModalDesc"></p>
+      <input type="text" class="modal-input" id="homeDestInput" autocomplete="street-address" />
+      <div class="modal-privacy" id="homeModalPrivacy"></div>
+      <div class="modal-actions">
+        <button type="button" class="m-btn m-btn-cancel" id="btnHomeCancel"></button>
+        <button type="button" class="m-btn m-btn-save" id="btnHomeSave"></button>
+      </div>
+      <button type="button" class="m-btn-clear" id="btnHomeClear" style="display:none;"></button>
+    </div>
+  </div>
+
+  <!-- オフラインQRモーダル -->
+  <div class="modal-backdrop center-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="qr-sheet">
+      <div class="qr-sheet-title" id="qrModalTitle"></div>
+      <div class="qr-sheet-sub" id="qrModalSub"></div>
+      <div class="qr-svg-wrap" id="qrSvgWrap"></div>
+      <div class="qr-sheet-note" id="qrModalNote"></div>
+      <button type="button" class="qr-close-btn" id="btnQrClose"></button>
+    </div>
+  </div>
+
+<script src="/dining-booking.js?v=8"></script>
+
+<script>
+const WEEKDAYS = {
+  ja: ["日", "月", "火", "水", "木", "金", "土"],
+  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+};
+const WMO_MAP = {
+  0:  ["☀️", "快晴", "Clear"], 1: ["🌤️", "晴れ", "Sunny"], 2: ["⛅", "晴時々曇", "Partly Cloudy"], 3: ["☁️", "曇り", "Cloudy"],
+  45: ["🌫️", "霧", "Fog"], 48: ["🌫️", "着氷霧", "Rime Fog"],
+  51: ["🌦️", "霧雨(弱)", "Light Drizzle"], 53: ["🌦️", "霧雨", "Drizzle"], 55: ["🌧️", "霧雨(強)", "Heavy Drizzle"],
+  56: ["🌧️", "凍霧雨", "Freezing Drizzle"], 57: ["🌧️", "凍霧雨(強)", "Heavy Frz Drizzle"],
+  61: ["☔", "小雨", "Light Rain"], 63: ["🌧️", "雨", "Rain"], 65: ["🌧️", "大雨", "Heavy Rain"],
+  66: ["🌧️", "凍雨", "Freezing Rain"], 67: ["🌧️", "凍雨(強)", "Heavy Frz Rain"],
+  71: ["❄️", "小雪", "Light Snow"], 73: ["❄️", "雪", "Snow"], 75: ["⛄", "大雪", "Heavy Snow"], 77: ["❄️", "霧雪", "Snow Grains"],
+  80: ["🌦️", "にわか雨", "Showers"], 81: ["🌧️", "強にわか雨", "Heavy Showers"], 82: ["⛈️", "激しい雨", "Violent Showers"],
+  85: ["🌨️", "にわか雪", "Snow Showers"], 86: ["⛄", "強い雪", "Heavy Snow Shwr"],
+  95: ["⛈️", "雷雨", "Thunderstorm"], 96: ["⛈️", "雹を伴う雷雨", "T-Storm w/ Hail"], 99: ["⛈️", "激しい雷雨", "Severe T-Storm"]
+};
+const JMA_WARN_EN = {
+  "32": "Blizzard Emergency Warning", "33": "Heavy Rain Emergency Warning", "35": "Storm Emergency Warning",
+  "36": "Heavy Snow Emergency Warning", "37": "High Waves Emergency Warning", "38": "Storm Surge Emergency Warning",
+  "39": "Landslide Emergency Warning",
+  "43": "Heavy Rain Danger Warning", "48": "Storm Surge Danger Warning", "49": "Landslide Danger Warning",
+  "09": "Landslide Warning", "29": "Landslide Advisory",
+  "02": "Blizzard Warning", "03": "Heavy Rain Warning", "04": "Flood Warning", "05": "Storm Warning",
+  "06": "Heavy Snow Warning", "07": "High Waves Warning", "08": "Storm Surge Warning",
+  "10": "Heavy Rain Advisory", "12": "Heavy Snow Advisory", "13": "Gale & Snow Advisory", "14": "Thunderstorm Advisory",
+  "15": "Gale Advisory", "16": "High Waves Advisory", "17": "Snow Melting Advisory", "18": "Flood Advisory",
+  "19": "Storm Surge Advisory", "20": "Dense Fog Advisory", "21": "Dry Air Advisory", "22": "Avalanche Advisory",
+  "23": "Low Temp Advisory", "24": "Frost Advisory", "25": "Ice Accretion Advisory", "26": "Snow Accretion Advisory", "27": "Weather Advisory"
+};
+const WIND_DIRS_JA = ["北","北北東","北東","東北東","東","東南東","南東","南南東","南","南南西","南西","西南西","西","西北西","北西","北北西"];
+const WIND_DIRS_EN = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const WIND_ARROWS  = ["↓","↙","↙","↙","←","↖","↖","↖","↑","↗","↗","↗","→","↘","↘","↘"];
+
+const HOME_DEST_KEY = "pw_home_dest_v1";
+const LIKED_NOTES_KEY = "pw_liked_notes_v1";
+const LANG_STORAGE_KEY = "pw_lang_v1";
+const HOLIDAY_CACHE_KEY = "biyori_holidays_jp_v1";
+
+const I18N = {
+  ja: {
+    toShop: "🚗 お店へ行く", noCoords: "🚗 位置未設定",
+    homeRoute: "🏠 帰宅ルート", homeSetup: "🏠 自宅登録(1タップ帰宅)", homeEditAria: "帰宅先を変更",
+    jumpReserve: "🍽️ 席を予約する", lineBtn: "💬 公式LINE",
+    callShort: "📞 お店へ電話", emailShort: "✉️ メール", hpShort: "🌐 公式HP",
+    warnActive: " 発表中", noteDefaultTitle: "店主のひと言", noteSeasonSuffix: "の便り",
+    noteUpd: "更新", noteTodayUpd: "本日更新", likeBtn: "👍 見たよ", likeThanks: "👍 ありがとう！", likeDone: "👍 見たよ済",
+    noteMoreOpen: (n) => `今日の前のひと言を見る（+${n}件）▾`, noteMoreClose: "閉じる ▴",
+    heroToday: (d) => `📍 本日 ${d} の概況`, heroDay: (d) => `📅 ${d} のピンポイント予報`, backToday: "↩ 本日へ戻す",
+    snowLbl: "❄️ 予想降雪", rainLbl: "☔ 予想降水", probLbl: "☔ 降水確率", windLbl: "💨 風",
+    hourlyToday: "📈 時間別予報（現在−3h〜翌朝以降）", hourlyDay: (d) => `📈 ${d} の時間別予報（0〜23時）`,
+    swipeHint: "← 横スワイプ →", noHourly: "この日の時間別予報データはありません", nowMark: "▼現在",
+    daysTitle: "📅 向こう10日間のピンポイント予報", daysHint: "タップで上を切替", todayTag: "今日",
+    ctaTel: (name, tel) => `📞 ${name}へ電話する（${tel}）`, ctaMail: (name) => `✉️ ${name}へメールで問い合わせる`,
+    ctaHp: "🌐 お店の公式ホームページを見る ↗",
+    shareTitle: "📲 お友達にこのお店を教える", shareDesc: "その場でスマホをかざすだけで開けます（オフラインQR対応・シェア自由）。",
+    shareBtnQr: "📱 QRコードを表示", shareBtnLink: "📤 共有 / URLコピー", shareCopied: "✅ URLをコピーしました！",
+    qrNote: "スマホのカメラで読み取るとそのまま開きます（電波が弱い場所でも表示可能）", closeBtn: "閉じる",
+    homeTitle: "🏠 自宅（帰り先）の1タップ登録",
+    homeDesc: "ご自宅の住所・駅名・最寄りICなどを一度だけ入れておくと、次からは<strong>アプリを開いて1タップ</strong>で現在地からの渋滞・所要時間ルートが開きます。",
+    homePlaceholder: "例：〇〇市△△ / 最寄り駅 / 最寄りIC",
+    homePrivacy: "🔒 <strong>プライバシー安心設計：</strong>入力した場所はこのスマホの中にだけ保存され、お店や外部サーバーへは一切送信されません（最寄り駅名だけの登録もおすすめです）。",
+    homeSave: "保存してルートを開く", homeClear: "🗑️ 登録した帰り先を削除する",
+    offlinePre: (hm) => `📡 保存データを先行表示中（${hm}時点）…最新を確認しています`,
+    offlineKeep: "📡 オフライン表示中（前回の保存データ・ルート案内はそのまま使えます）",
+    netWarnKeep: "📡 通信が不安定なため前回の保存データを表示中（ルート案内はそのまま使えます）",
+    errNotFound: (s) => `店舗データ（<code>${s}</code>）が見つかりません。URLをご確認ください。`,
+    errWeather: "気象データの取得に失敗しました。しばらくして「更新」を押してください。"
+  },
+  en: {
+    toShop: "🚗 Route to Shop", noCoords: "🚗 Location unset",
+    homeRoute: "📍 Saved Route", homeSetup: "📍 Save Home / Next Stop", homeEditAria: "Edit saved destination",
+    jumpReserve: "🍽️ Reserve Table", lineBtn: "💬 Official LINE",
+    callShort: "📞 Call", emailShort: "✉️ Email", hpShort: "🌐 Official Site",
+    warnActive: " Active", noteDefaultTitle: "Owner's Note", noteSeasonSuffix: " note",
+    noteUpd: "upd", noteTodayUpd: "Updated today", likeBtn: "👍 Helpful", likeThanks: "👍 Thanks!", likeDone: "👍 Sent",
+    noteMoreOpen: (n) => `View earlier notes (+${n}) ▾`, noteMoreClose: "Hide ▴",
+    heroToday: (d) => `📍 Today ${d}`, heroDay: (d) => `📅 ${d} Forecast`, backToday: "↩ Back to Today",
+    snowLbl: "❄️ Snowfall", rainLbl: "☔ Rainfall", probLbl: "☔ Precip", windLbl: "💨 Wind",
+    hourlyToday: "📈 Hourly Forecast (-3h to Tomorrow)", hourlyDay: (d) => `📈 Hourly Forecast for ${d}`,
+    swipeHint: "← Swipe →", noHourly: "No hourly forecast data for this day", nowMark: "▼Now",
+    daysTitle: "📅 10-Day Local Forecast", daysHint: "Tap a day", todayTag: "Today",
+    ctaTel: (name, tel) => `📞 Call ${name} (${tel})`, ctaMail: (name) => `✉️ Email ${name}`,
+    ctaHp: "🌐 Visit Official Website ↗",
+    shareTitle: "📲 Share This Store Page", shareDesc: "Scan this QR code or share the link for easy table booking & directions.",
+    shareBtnQr: "📱 Show QR Code", shareBtnLink: "📤 Share / Copy Link", shareCopied: "✅ Link Copied!",
+    qrNote: "Scan with any smartphone camera — works even offline", closeBtn: "Close",
+    homeTitle: "📍 Save Your Home / Next Stop",
+    homeDesc: "Save your home, station, or hotel once for <strong>1-tap directions</strong> with live traffic after your meal.",
+    homePlaceholder: "e.g. Central Station / Your Hotel",
+    homePrivacy: "🔒 <strong>Privacy first:</strong> Saved only on your phone — never sent to the restaurant or any external server.",
+    homeSave: "Save & Open Route", homeClear: "🗑️ Clear saved destination",
+    offlinePre: (hm) => `📡 Showing cached data (${hm})… checking for updates`,
+    offlineKeep: "📡 Offline mode (cached forecast & route shortcuts still work)",
+    netWarnKeep: "📡 Weak signal — showing cached forecast (route shortcuts still work)",
+    errNotFound: (s) => `Store data (<code>${s}</code>) not found. Please check the URL.`,
+    errWeather: "Could not load weather data. Please tap refresh shortly."
+  }
+};
+
+function lsGet(key, fallback = null) {
+  try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (_) { return fallback; }
+}
+function lsSet(key, val) { try { localStorage.setItem(key, val); } catch (_) {} }
+function lsDel(key) { try { localStorage.removeItem(key); } catch (_) {} }
+
+function detectInitialLang() {
+  const qp = new URLSearchParams(location.search).get("lang");
+  if (qp === "en" || qp === "ja") return qp;
+  const saved = lsGet(LANG_STORAGE_KEY, "");
+  if (saved === "en" || saved === "ja") return saved;
+  const navLang = String(navigator.language || (navigator.languages && navigator.languages[0]) || "ja").toLowerCase();
+  return navLang.startsWith("ja") ? "ja" : "en";
+}
+
+let currentLang = detectInitialLang();
+let currentBundle = null;
+let currentIsCached = false;
+let currentCachedHm = "";
+let activeDayIdx = 0;
+let renderSeq = 0;
+
+function L() { return I18N[currentLang] || I18N.ja; }
+function getSavedHomeDest() { return String(lsGet(HOME_DEST_KEY, "") || "").trim(); }
+function getLikedSet() { try { return new Set(JSON.parse(lsGet(LIKED_NOTES_KEY, "[]") || "[]")); } catch (_) { return new Set(); } }
+function markNoteLiked(noteId) { const s = getLikedSet(); s.add(noteId); lsSet(LIKED_NOTES_KEY, JSON.stringify(Array.from(s).slice(-50))); }
+function buildGoogleDirUrl(dest) { return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&travelmode=driving`; }
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c])); }
+function isInJapan(lat, lon) { return Number.isFinite(lat) && Number.isFinite(lon) && lat >= 20 && lat <= 46 && lon >= 122 && lon <= 154; }
+function isSnowSeasonFor(lat, monthNum) { return Number(lat) < 0 ? [6, 7, 8, 9].includes(monthNum) : [12, 1, 2, 3].includes(monthNum); }
+function getWmo(code) { const entry = WMO_MAP[Number(code)] || ["☁️", "曇り", "Cloudy"]; return [entry[0], currentLang === "en" ? entry[2] : entry[1]]; }
+function getWind(deg, spd) {
+  const idx = Math.round(((Number(deg) || 0) % 360) / 22.5) % 16;
+  const s = (Number(spd) || 0).toFixed(1);
+  const dir = currentLang === "en" ? WIND_DIRS_EN[idx] : WIND_DIRS_JA[idx];
+  return { arrow: WIND_ARROWS[idx], text: `${dir} ${s}m/s` };
+}
+function getSiteNow(omRes) {
+  const rawOff = omRes?.utc_offset_seconds;
+  const offsetSec = Number.isFinite(Number(rawOff)) ? Number(rawOff) : 32400;
+  const d = new Date();
+  return new Date(d.getTime() + (d.getTimezoneOffset() * 60 + offsetSec) * 1000);
+}
+function parseLocalIso(isoStr) {
+  const m = String(isoStr || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+  if (!m) return null;
+  return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), 0);
+}
+function parseTimeMinutes(hhmmStr, fallbackMin) { const m = String(hhmmStr || "").match(/(\d{2}):(\d{2})$/); return m ? (+m[1] * 60 + +m[2]) : fallbackMin; }
+function classifyWmoGroup(code) {
+  const c = Number(code);
+  if ([0, 1].includes(c)) return "clear";
+  if ([71, 73, 75, 77, 85, 86].includes(c)) return "snow";
+  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(c)) return "rain";
+  return "cloudy";
+}
+function applyAtmosphereTheme(isSnow, wmoCode, sunriseStr, sunsetStr, siteNow) {
+  const curMin = siteNow.getHours() * 60 + siteNow.getMinutes();
+  const srMin = parseTimeMinutes(sunriseStr, isSnow ? 405 : 300);
+  const ssMin = parseTimeMinutes(sunsetStr, isSnow ? 995 : 1110);
+  let phase = "night";
+  if (Math.abs(curMin - srMin) <= 45) phase = "dawn";
+  else if (Math.abs(curMin - ssMin) <= 45) phase = "dusk";
+  else if (curMin > srMin + 45 && curMin < ssMin - 45) phase = "day";
+  const w = classifyWmoGroup(wmoCode);
+  let top = "#0B1120", mid = "#0B1120", bot = "#0B1120";
+  if (isSnow) {
+    if (phase === "dawn") { top = (w === "clear" || w === "cloudy") ? "#3D2448" : "#1E344D"; mid = (w === "clear" || w === "cloudy") ? "#1C294A" : "#132238"; }
+    else if (phase === "dusk") { top = (w === "clear" || w === "cloudy") ? "#4B253A" : "#1E2844"; mid = (w === "clear" || w === "cloudy") ? "#1D2448" : "#121A30"; }
+    else if (phase === "day") {
+      if (w === "clear") { top = "#113D70"; mid = "#0E2444"; }
+      else if (w === "snow") { top = "#1D3E5E"; mid = "#132842"; }
+      else if (w === "rain") { top = "#1E2E40"; mid = "#131F2D"; }
+      else { top = "#28364C"; mid = "#162033"; }
+    } else {
+      top = w === "clear" ? "#0D1B3F" : "#142033"; mid = w === "clear" ? "#0B132B" : "#0D1526"; bot = "#080D1A";
+    }
+  } else {
+    if (phase === "dawn") { top = (w === "clear" || w === "cloudy") ? "#422F2A" : "#16333A"; mid = (w === "clear" || w === "cloudy") ? "#183338" : "#0F2029"; }
+    else if (phase === "dusk") { top = (w === "clear" || w === "cloudy") ? "#4D2C26" : "#1B2C35"; mid = (w === "clear" || w === "cloudy") ? "#1E293D" : "#111C26"; }
+    else if (phase === "day") {
+      if (w === "clear") { top = "#0F4656"; mid = "#0C2B38"; }
+      else if (w === "rain") { top = "#14373B"; mid = "#0E232A"; }
+      else if (w === "snow") { top = "#1D3E5E"; mid = "#132842"; }
+      else { top = "#223636"; mid = "#142228"; }
+    } else {
+      top = w === "clear" ? "#0C282B" : "#112228"; mid = w === "clear" ? "#0A1922" : "#0B1520"; bot = "#080D18";
+    }
+  }
+  document.body.style.backgroundImage = `linear-gradient(180deg, ${top} 0%, ${mid} 32%, ${bot} 72%)`;
+  document.body.style.backgroundColor = bot;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", top);
+}
+
+async function fetchHolidaysJpCached() {
+  try {
+    const raw = lsGet(HOLIDAY_CACHE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p?.data && (Date.now() - Number(p.ts || 0)) < 86400000) return p.data;
+    }
+  } catch (_) {}
+  try {
+    const r = await fetch("https://holidays-jp.github.io/api/v1/date.json");
+    if (r.ok) {
+      const data = await r.json();
+      if (data && typeof data === "object") {
+        lsSet(HOLIDAY_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        return data;
+      }
+    }
+  } catch (_) {}
+  return {};
+}
+
+function buildOfflineQrSvg(text) {
+  const bytes = Array.from(new TextEncoder().encode(String(text || "")));
+  const SPECS = [null, { v:1,n:21,data:19,ec:7 }, { v:2,n:25,data:34,ec:10 }, { v:3,n:29,data:55,ec:15 }, { v:4,n:33,data:80,ec:20 }, { v:5,n:37,data:108,ec:26 }];
+  const spec = SPECS.find((s) => s && bytes.length <= s.data - 2);
+  if (!spec) return "";
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x >= 256) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+  const bits = [];
+  const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+  pushBits(0b0100, 4); pushBits(bytes.length, 8); bytes.forEach((b) => pushBits(b, 8));
+  pushBits(0, Math.min(4, spec.data * 8 - bits.length));
+  while (bits.length % 8 !== 0) bits.push(0);
+  const dataCW = new Uint8Array(spec.data);
+  let ci = 0;
+  for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; dataCW[ci++] = b; }
+  const pads = [0xec, 0x11];
+  for (let pi = 0; ci < spec.data; ci++, pi++) dataCW[ci] = pads[pi % 2];
+  let gen = new Uint8Array([1]);
+  for (let i = 0; i < spec.ec; i++) {
+    const nxt = new Uint8Array(gen.length + 1);
+    for (let j = 0; j < gen.length; j++) { nxt[j] ^= gen[j]; nxt[j + 1] ^= gfMul(gen[j], EXP[i]); }
+    gen = nxt;
+  }
+  const rem = new Uint8Array(spec.data + spec.ec); rem.set(dataCW);
+  for (let i = 0; i < spec.data; i++) { const coef = rem[i]; if (coef !== 0) for (let j = 0; j < gen.length; j++) rem[i + j] ^= gfMul(gen[j], coef); }
+  const allCW = new Uint8Array(spec.data + spec.ec); allCW.set(dataCW); allCW.set(rem.slice(spec.data), spec.data);
+  const N = spec.n;
+  const makeBase = () => {
+    const mod = Array.from({ length: N }, () => new Uint8Array(N)), isFn = Array.from({ length: N }, () => new Uint8Array(N));
+    const setFn = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) { mod[r][c] = v ? 1 : 0; isFn[r][c] = 1; } };
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+        const r = r0 + dr, c = c0 + dc;
+        if (r < 0 || r >= N || c < 0 || c >= N) continue;
+        const dark = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+        setFn(r, c, dark ? 1 : 0);
+      }
+    };
+    drawFinder(0, 0); drawFinder(0, N - 7); drawFinder(N - 7, 0);
+    for (let i = 8; i < N - 8; i++) { setFn(6, i, i % 2 === 0 ? 1 : 0); setFn(i, 6, i % 2 === 0 ? 1 : 0); }
+    if (spec.v >= 2) { const ac = N - 7; for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setFn(ac + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1 ? 1 : 0); }
+    setFn(4 * spec.v + 9, 8, 1);
+    for (let i = 0; i <= 8; i++) { if (!isFn[8][i]) setFn(8, i, 0); if (!isFn[i][8]) setFn(i, 8, 0); }
+    for (let i = N - 8; i < N; i++) { if (!isFn[8][i]) setFn(8, i, 0); if (i >= N - 7 && !isFn[i][8]) setFn(i, 8, 0); }
+    return { mod, isFn };
+  };
+  const maskFn = [(r,c)=>(r+c)%2===0,(r,c)=>r%2===0,(r,c)=>c%3===0,(r,c)=>(r+c)%3===0,(r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0,(r,c)=>((r*c)%2+(r*c)%3)===0,(r,c)=>(((r*c)%2+(r*c)%3)%2)===0,(r,c)=>(((r+c)%2+(r*c)%3)%2)===0];
+  const writeFormat = (mod, m) => {
+    const d = (1 << 3) | m; let r = d << 10;
+    for (let i = 14; i >= 10; i--) if ((r >> i) & 1) r ^= (0x537 << (i - 10));
+    const fmt = ((d << 10) | r) ^ 0x5412, b = (k) => (fmt >> k) & 1;
+    const c1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    const c2 = [[N-1,8],[N-2,8],[N-3,8],[N-4,8],[N-5,8],[N-6,8],[N-7,8],[8,N-8],[8,N-7],[8,N-6],[8,N-5],[8,N-4],[8,N-3],[8,N-2],[8,N-1]];
+    for (let i = 0; i < 15; i++) { const bit = b(14 - i); mod[c1[i][0]][c1[i][1]] = bit; mod[c2[i][0]][c2[i][1]] = bit; }
+  };
+  const scoreBoard = (mod) => {
+    let pen = 0, dark = 0;
+    for (let r = 0; r < N; r++) {
+      let runR = 1, runC = 1;
+      for (let c = 0; c < N; c++) {
+        if (mod[r][c]) dark++;
+        if (c > 0) {
+          if (mod[r][c] === mod[r][c - 1]) { runR++; if (runR === 5) pen += 3; else if (runR > 5) pen += 1; } else runR = 1;
+          if (mod[c][r] === mod[c - 1][r]) { runC++; if (runC === 5) pen += 3; else if (runC > 5) pen += 1; } else runC = 1;
+        }
+        if (r < N - 1 && c < N - 1) { const s = mod[r][c] + mod[r][c+1] + mod[r+1][c] + mod[r+1][c+1]; if (s === 0 || s === 4) pen += 3; }
+      }
+    }
+    return pen + Math.floor(Math.abs((dark * 100) / (N * N) - 50) / 5) * 10;
+  };
+  let bestMod = null, bestPen = Infinity;
+  for (let m = 0; m < 8; m++) {
+    const { mod, isFn } = makeBase(); let bitIdx = 0, up = true;
+    for (let col = N - 1; col >= 1; col -= 2) {
+      if (col === 6) col--;
+      for (let step = 0; step < N; step++) {
+        const row = up ? (N - 1 - step) : step;
+        for (let dx = 0; dx < 2; dx++) {
+          const c = col - dx;
+          if (!isFn[row][c]) {
+            let bit = bitIdx < allCW.length * 8 ? ((allCW[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1) : 0;
+            bitIdx++; mod[row][c] = bit ^ (maskFn[m](row, c) ? 1 : 0);
+          }
+        }
+      }
+      up = !up;
+    }
+    writeFormat(mod, m); const p = scoreBoard(mod);
+    if (p < bestPen) { bestPen = p; bestMod = mod; }
+  }
+  const q = 4, vb = N + q * 2; let d = "";
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (bestMod[r][c]) d += `M${c + q},${r + q}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" shape-rendering="crispEdges"><rect width="${vb}" height="${vb}" fill="#FFFFFF"/><path fill="#000000" d="${d}"/></svg>`;
+}
+
+function buildHourlySvg(hourly, isSnow, siteNow, targetDateStr = null) {
+  const tx = L(), wdArr = WEEKDAYS[currentLang] || WEEKDAYS.ja, times = hourly.time || [];
+  const nowHour = new Date(siteNow.getFullYear(), siteNow.getMonth(), siteNow.getDate(), siteNow.getHours(), 0, 0);
+  const startMs = nowHour.getTime() - 3 * 3600 * 1000, endMs = nowHour.getTime() + 27 * 3600 * 1000;
+  const pts = [];
+  for (let i = 0; i < times.length; i++) {
+    const tStr = String(times[i] || ""), dt = parseLocalIso(tStr);
+    if (!dt) continue;
+    const inRange = targetDateStr ? tStr.slice(0, 10) === targetDateStr : (dt.getTime() >= startMs && dt.getTime() <= endMs);
+    if (inRange) {
+      pts.push({
+        dt, isNow: !targetDateStr && dt.getTime() === nowHour.getTime(),
+        temp: Number(hourly.temperature_2m?.[i] ?? 0),
+        bar: Number((isSnow ? hourly.snowfall?.[i] : hourly.precipitation?.[i]) ?? 0),
+        prob: hourly.precipitation_probability?.[i] != null ? Math.round(Number(hourly.precipitation_probability[i])) : null,
+        icon: getWmo(hourly.weather_code?.[i])[0]
+      });
+    }
+  }
+  if (!pts.length) return { html: `<div style='padding:18px;text-align:center;color:#94A3B8;font-size:0.82rem;'>${esc(tx.noHourly)}</div>`, initScrollX: 0 };
+  const isSparse = pts.length <= 8;
+  const hasAnyProb = pts.some((p) => p.prob != null);
+  const padL = 36, padR = isSparse ? 30 : 14, padT = 24, plotH = 115, padB = hasAnyProb ? 56 : 42;
+  const stepW = isSparse
+    ? Math.max(76, Math.floor((460 - padL - padR) / Math.max(1, pts.length - 1)))
+    : 34;
+  const totalW = isSparse
+    ? Math.max(460, padL + padR + stepW * Math.max(1, pts.length - 1))
+    : padL + padR + stepW * (pts.length - 1) + 20;
+  const totalH = padT + plotH + padB;
+  const temps = pts.map((p) => p.temp), minT = Math.min(...temps) - 1.5, maxT = Math.max(...temps) + 2.5, spanT = Math.max(2, maxT - minT);
+  const maxBar = Math.max(...pts.map((p) => p.bar), isSnow ? 3 : 5) * 1.35;
+  const xOf = (i) => (pts.length === 1 ? totalW / 2 : padL + i * stepW), yOf = (t) => padT + ((maxT - t) / spanT) * plotH;
+  const svgStyle = isSparse ? ` style="width:100%;height:auto;display:block;"` : "";
+  let svg = `<svg width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}"${svgStyle} xmlns="http://www.w3.org/2000/svg">`;
+  const nowIdx = pts.findIndex((p) => p.isNow);
+  if (nowIdx > 0) svg += `<rect x="${padL - 10}" y="${padT}" width="${xOf(nowIdx) - (padL - 10)}" height="${plotH}" fill="rgba(2,6,23,0.5)" />`;
+  for (let g = 0; g <= 3; g++) {
+    const val = minT + (spanT * g) / 3, gy = yOf(val);
+    svg += `<line x1="${padL - 4}" y1="${gy}" x2="${totalW - padR}" y2="${gy}" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>`;
+    svg += `<text x="${padL - 7}" y="${gy + 3}" text-anchor="end" fill="#94A3B8" font-size="9">${Math.round(val)}°</text>`;
+  }
+  const barColor = isSnow ? "#38BDF8" : "#34D399";
+  pts.forEach((p, i) => { if (p.bar > 0) { const bh = Math.max(2, (p.bar / maxBar) * (plotH * 0.78)); svg += `<rect x="${xOf(i) - 8}" y="${padT + plotH - bh}" width="16" height="${bh}" rx="2" fill="${barColor}" opacity="0.55"/>`; } });
+  if (!targetDateStr) pts.forEach((p, i) => {
+    if (i > 0 && p.dt.getHours() === 0) {
+      const mx = xOf(i) - stepW / 2, lbl = `${p.dt.getMonth() + 1}/${p.dt.getDate()}(${wdArr[p.dt.getDay()]})▶`;
+      svg += `<line x1="${mx}" y1="${padT}" x2="${mx}" y2="${padT + plotH}" stroke="rgba(253,230,138,0.5)" stroke-dasharray="4,3" stroke-width="1.2"/>`;
+      svg += `<text x="${mx + 3}" y="${padT - 6}" fill="#FDE68A" font-size="9.5" font-weight="700">${lbl}</text>`;
+    }
+  });
+  if (nowIdx >= 0) {
+    const nx = xOf(nowIdx);
+    svg += `<line x1="${nx}" y1="${padT}" x2="${nx}" y2="${padT + plotH}" stroke="#38BDF8" stroke-dasharray="3,3" stroke-width="1.5"/>`;
+    svg += `<text x="${nx}" y="${padT - 6}" text-anchor="middle" fill="#38BDF8" font-size="9.5" font-weight="700">${esc(tx.nowMark)}</text>`;
+  }
+  svg += `<polyline fill="none" stroke="#FBBF24" stroke-width="2.3" points="${pts.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.temp).toFixed(1)}`).join(" ")}"/>`;
+  pts.forEach((p, i) => {
+    const cx = xOf(i), cy = yOf(p.temp);
+    svg += `<circle cx="${cx}" cy="${cy}" r="3" fill="#FDE68A"/>`;
+    if (isSparse || i % 2 === 0 || p.isNow) svg += `<text x="${cx}" y="${cy - 7}" text-anchor="middle" fill="#F8FAFC" font-size="9.5" font-weight="700">${Math.round(p.temp)}°</text>`;
+    const hColor = p.isNow ? "#38BDF8" : (!targetDateStr && p.dt.getHours() === 0 && i > 0 ? "#FDE68A" : "#E2E8F0");
+    svg += `<text x="${cx}" y="${padT + plotH + 15}" text-anchor="middle" fill="${hColor}" font-size="10" font-weight="700">${String(p.dt.getHours()).padStart(2, "0")}</text>`;
+    svg += `<text x="${cx}" y="${padT + plotH + 31}" text-anchor="middle" font-size="12">${p.icon}</text>`;
+    if (p.prob != null) svg += `<text x="${cx}" y="${padT + plotH + 45}" text-anchor="middle" fill="#38BDF8" font-size="9">${p.prob}%</text>`;
+  });
+  svg += `</svg>`;
+  return { html: svg, initScrollX: isSparse ? 0 : (targetDateStr ? Math.max(0, xOf(5) - 20) : (nowIdx >= 0 ? Math.max(0, xOf(nowIdx) - 90) : 0)) };
+}
+
+// 自宅登録モーダル
+let _onHomeChanged = null;
+const homeModal = document.getElementById("homeModal"), homeInput = document.getElementById("homeDestInput"), homeClearBtn = document.getElementById("btnHomeClear");
+function openHomeModal(onChanged) {
+  const tx = L(); _onHomeChanged = onChanged;
+  document.getElementById("homeModalTitle").textContent = tx.homeTitle;
+  document.getElementById("homeModalDesc").innerHTML = tx.homeDesc;
+  homeInput.placeholder = tx.homePlaceholder;
+  document.getElementById("homeModalPrivacy").innerHTML = tx.homePrivacy;
+  document.getElementById("btnHomeCancel").textContent = tx.closeBtn;
+  document.getElementById("btnHomeSave").textContent = tx.homeSave;
+  homeClearBtn.textContent = tx.homeClear;
+  const cur = getSavedHomeDest(); homeInput.value = cur; homeClearBtn.style.display = cur ? "block" : "none";
+  homeModal.classList.add("open"); setTimeout(() => homeInput.focus(), 80);
+}
+function closeHomeModal() { homeModal.classList.remove("open"); }
+document.getElementById("btnHomeCancel").onclick = closeHomeModal;
+homeModal.onclick = (e) => { if (e.target === homeModal) closeHomeModal(); };
+document.getElementById("btnHomeSave").onclick = () => {
+  const val = homeInput.value.trim(); if (!val) { homeInput.focus(); return; }
+  lsSet(HOME_DEST_KEY, val); closeHomeModal(); if (_onHomeChanged) _onHomeChanged();
+  window.open(buildGoogleDirUrl(val), "_blank", "noopener,noreferrer");
+};
+homeClearBtn.onclick = () => { lsDel(HOME_DEST_KEY); closeHomeModal(); if (_onHomeChanged) _onHomeChanged(); };
+
+// QRモーダル
+const qrModal = document.getElementById("qrModal");
+function openQrModal(facName, areaSub, shareUrl) {
+  const tx = L();
+  document.getElementById("qrModalTitle").textContent = `🍽️ ${facName}`;
+  document.getElementById("qrModalSub").textContent = areaSub;
+  document.getElementById("qrModalNote").textContent = tx.qrNote;
+  document.getElementById("btnQrClose").textContent = tx.closeBtn;
+  const svgHtml = buildOfflineQrSvg(shareUrl), wrap = document.getElementById("qrSvgWrap");
+  wrap.innerHTML = svgHtml || `<div style="padding:16px;font-size:0.78rem;color:#475569;">URLが長いためリンク共有をご利用ください</div>`;
+  qrModal.classList.add("open");
+}
+function closeQrModal() { qrModal.classList.remove("open"); }
+document.getElementById("btnQrClose").onclick = closeQrModal;
+qrModal.onclick = (e) => { if (e.target === qrModal) closeQrModal(); };
+
+function renderApp(bundle, isCachedView = false, cachedHm = "") {
+  currentBundle = bundle; currentIsCached = isCachedView; currentCachedHm = cachedHm;
+  const { slug, site, omRes, holidays, warnRes, noteRes, pubOptsRes } = bundle;
+  const liveOpts = (pubOptsRes && pubOptsRes.ok && pubOptsRes.configured && pubOptsRes.opts) ? pubOptsRes.opts : null;
+  const mobOpts = Object.assign({}, site.mobile_options || {}, liveOpts?.mobile_options || {});
+
+  const allowEnToggle = mobOpts.show_en_toggle !== false;
+  if (!allowEnToggle && currentLang !== "ja") currentLang = "ja";
+
+  const tx = L(), isEn = currentLang === "en", wdArr = WEEKDAYS[currentLang] || WEEKDAYS.ja;
+  document.documentElement.lang = currentLang;
+
+  const appEl = document.getElementById("app");
+  const facName = isEn
+    ? ((liveOpts && liveOpts.name_en) ? liveOpts.name_en : (site.name_en || (liveOpts && liveOpts.name) || site.name || "Cafe"))
+    : ((liveOpts && liveOpts.name) ? liveOpts.name : (site.name || "Cafe"));
+  const areaName = (isEn && site.area_name_en) ? site.area_name_en : (site.area_name || (isEn ? "Local Area" : "周辺"));
+  const shareUrl = `${location.origin}/p/${encodeURIComponent(slug)}/`;
+
+  document.title = `${facName} | ${isEn ? "Online Booking" : "オンライン予約"}`;
+
+  const siteNow = getSiteNow(omRes);
+  const latNum = Number(site.lat), lonNum = Number(site.lon);
+  const hasCoords = Number.isFinite(latNum) && Number.isFinite(lonNum) && (latNum !== 0 || lonNum !== 0);
+  const inJapan = isInJapan(latNum, lonNum);
+
+  const isSnow = isSnowSeasonFor(latNum, siteNow.getMonth() + 1);
+  const nowHm = cachedHm || `${String(siteNow.getHours()).padStart(2, "0")}:${String(siteNow.getMinutes()).padStart(2, "0")}`;
+  const todayStr = `${siteNow.getFullYear()}-${String(siteNow.getMonth() + 1).padStart(2, "0")}-${String(siteNow.getDate()).padStart(2, "0")}`;
+  const dTimes = omRes.daily.time || [];
+  let tIdx = dTimes.indexOf(todayStr); if (tIdx < 0) tIdx = 0;
+
+  const nowHourPrefix = `${todayStr}T${String(siteNow.getHours()).padStart(2, "0")}:00`;
+  const hIdx = (omRes.hourly?.time || []).indexOf(nowHourPrefix);
+  const currentWmoCode = hIdx >= 0 ? omRes.hourly.weather_code?.[hIdx] : omRes.daily.weather_code?.[tIdx];
+  applyAtmosphereTheme(isSnow, currentWmoCode, omRes.daily.sunrise?.[tIdx], omRes.daily.sunset?.[tIdx], siteNow);
+
+  const effTel = liveOpts ? String(liveOpts.tel || "") : String(site.tel || "");
+  const effEmail = liveOpts ? String(liveOpts.email || "") : String(site.email || "");
+  const effHp = liveOpts ? String(liveOpts.homepage_url || "") : String(site.homepage_url || "");
+  const lineOfficialUrl = String((liveOpts && liveOpts.line_official_url !== undefined) ? liveOpts.line_official_url : (site.line_official_url || "")).trim();
+  const hasLineOfficial = /^https?:\/\//i.test(lineOfficialUrl);
+
+  const jaShowTel = mobOpts.ja_show_tel !== false;
+  const jaShowEmail = Boolean(mobOpts.ja_show_email);
+  const enHideTel = mobOpts.en_hide_tel !== false;
+  const enShowEmail = mobOpts.en_show_email !== false;
+  const showHpOpt = mobOpts.show_hp !== false;
+  const showQrCard = mobOpts.show_qr_card !== false;
+
+  const telHref = effTel ? effTel.replace(/[^0-9+]/g, "") : "";
+  const allowTel = Boolean(telHref && (isEn ? !enHideTel : jaShowTel));
+  const cleanEmail = effEmail.trim();
+  const allowEmail = Boolean((isEn ? enShowEmail : jaShowEmail) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail));
+  const hasHp = Boolean(showHpOpt && effHp && /^https?:\/\//i.test(effHp));
+
+  const buildNavHtml = () => {
+    const homeDest = getSavedHomeDest();
+    const toShopBtn = hasCoords
+      ? `<a class="q-btn q-btn-route" href="${esc(buildGoogleDirUrl(`${latNum},${lonNum}`))}" target="_blank" rel="noopener noreferrer">${esc(tx.toShop)}</a>`
+      : `<span class="q-btn" style="opacity:0.55;">${esc(tx.noCoords)}</span>`;
+    const homeBtnHtml = homeDest
+      ? `<div class="nav-split"><a class="q-btn q-btn-home has-gear" href="${esc(buildGoogleDirUrl(homeDest))}" target="_blank" rel="noopener noreferrer" title="${esc(homeDest)}">${esc(tx.homeRoute)}</a><button type="button" class="q-btn-gear" id="btnHomeEdit" aria-label="${esc(tx.homeEditAria)}" title="${esc(tx.homeEditAria)}">⚙️</button></div>`
+      : `<button type="button" class="q-btn q-btn-home unset" id="btnHomeSetup">${esc(tx.homeSetup)}</button>`;
+    return `${toShopBtn}${homeBtnHtml}`;
+  };
+
+  let subBarHtml = `<button type="button" class="q-btn q-btn-sub q-btn-book-jump" id="btnJumpDining">${esc(tx.jumpReserve)}</button>`;
+  if (hasLineOfficial) subBarHtml += `<a class="q-btn q-btn-sub" style="background:rgba(6,199,85,0.22);border-color:rgba(6,199,85,0.65);color:#DCFCE7;" href="${esc(lineOfficialUrl)}" target="_blank" rel="noopener noreferrer">${esc(tx.lineBtn)}</a>`;
+  if (allowTel) subBarHtml += `<a class="q-btn q-btn-sub" href="tel:${esc(telHref)}">${esc(tx.callShort)}</a>`;
+  if (allowEmail) subBarHtml += `<a class="q-btn q-btn-sub" href="mailto:${esc(cleanEmail)}">${esc(tx.emailShort)}</a>`;
+  if (hasHp) subBarHtml += `<a class="q-btn q-btn-sub" href="${esc(effHp)}" target="_blank" rel="noopener noreferrer">${esc(tx.hpShort)}</a>`;
+
+  let warnHtml = "";
+  if (inJapan && warnRes && warnRes.ok && warnRes.level !== "none" && Array.isArray(warnRes.items) && warnRes.items.length > 0) {
+    const cls = warnRes.level === "special" ? "warn-special" : (warnRes.level === "danger" ? "warn-danger" : (warnRes.level === "warning" ? "warn-warning" : "warn-advisory"));
+    const ic = warnRes.level === "special" ? "🆘" : (warnRes.level === "danger" || warnRes.level === "warning" ? "🚨" : "⚠️");
+    const names = warnRes.items.map((x) => { const c2 = String(x.code || "").padStart(2, "0"); return esc(isEn ? (JMA_WARN_EN[c2] || x.name) : x.name); }).join(isEn ? ", " : "・");
+    const cityRaw = (isEn && site.city_name_en) ? site.city_name_en : (warnRes.city_name || site.jma_area?.city_name || areaName);
+    warnHtml = `<div class="warn-bar ${cls}"><span>${ic} <b>${esc(cityRaw)}</b>${isEn ? ": " : "："}${names}${esc(tx.warnActive)}</span>${warnRes.report_hm ? `<span style="font-size:0.7rem;opacity:0.85;white-space:nowrap;">${esc(warnRes.report_hm)}</span>` : ""}</div>`;
+  }
+
+  const activeNotes = (noteRes?.active_notes || []).filter((n) => Number(n.deleted || 0) !== 1 && String(n.expires_date || n.date || "").slice(0, 10) >= todayStr);
+  const noteTitle = isEn
+    ? ((site.note_title_en || "").trim() || tx.noteDefaultTitle)
+    : ((liveOpts?.note_title || noteRes?.note_title || site.note_title || tx.noteDefaultTitle).trim());
+  const pickNoteBody = (n) => (isEn && String(n.body_en || "").trim()) ? String(n.body_en).trim() : String(n.body || "").trim();
+
+  let noteHtml = "";
+  if (activeNotes.length > 0) {
+    const topN = activeNotes[0], isLiked = getLikedSet().has(topN.id);
+    const tsLbl = topN.mode === "season" && String(topN.date || "").length >= 10
+      ? `${Number(topN.date.slice(5, 7))}/${Number(topN.date.slice(8, 10))}${tx.noteSeasonSuffix}`
+      : (String(topN.created_at || "").length >= 16 ? `${topN.created_at.slice(11, 16)} ${tx.noteUpd}` : tx.noteTodayUpd);
+    const olderNotes = activeNotes.slice(1, 5);
+    const olderHtml = olderNotes.length
+      ? `<button type="button" class="note-more-btn" id="btnNoteMore">${esc(tx.noteMoreOpen(olderNotes.length))}</button><div class="note-log-list" id="noteLogList" style="display:none;">${olderNotes.map((on) => `<div class="note-log-item"><span class="note-log-ts">${esc(String(on.created_at || "").slice(11, 16) || String(on.date || "").slice(5))}</span>${esc(pickNoteBody(on))}</div>`).join("")}</div>`
+      : "";
+    noteHtml = `<div class="note-card" id="ownerNoteCard"><div class="note-top"><span class="note-badge">💬 ${esc(noteTitle)}</span><span class="note-ts">🕒 ${esc(tsLbl)}</span></div><div class="note-main"><div class="note-body">${esc(pickNoteBody(topN))}</div><button type="button" class="btn-like ${isLiked ? "liked" : ""}" id="btnNoteLike" data-nid="${esc(topN.id)}" ${isLiked ? "disabled" : ""}>${esc(isLiked ? tx.likeDone : tx.likeBtn)}</button></div>${olderHtml}</div>`;
+  }
+
+  let daysHtml = "";
+  for (let i = tIdx; i < Math.min(dTimes.length, tIdx + 10); i++) {
+    const ds = dTimes[i], dt = parseLocalIso(ds) || new Date(ds + "T00:00:00"), wd = dt.getDay(), hName = (inJapan && holidays) ? (holidays[ds] || "") : "";
+    const dCls = (wd === 0 || hName) ? "day-sun" : (wd === 6 ? "day-sat" : "");
+    const [ic, wDesc] = getWmo(omRes.daily.weather_code[i]);
+    const mx = Math.round(Number(omRes.daily.temperature_2m_max[i])), mn = Math.round(Number(omRes.daily.temperature_2m_min[i]));
+    const met = isSnow ? `❄️${Number(omRes.daily.snowfall_sum?.[i] ?? 0).toFixed(1)}cm` : `☔${Number(omRes.daily.precipitation_sum?.[i] ?? 0).toFixed(1)}mm`;
+    const rawPr = omRes.daily.precipitation_probability_max?.[i];
+    const prDisp = rawPr != null ? `${Math.round(Number(rawPr))}%` : (omRes.daily.relative_humidity_2m_mean?.[i] != null ? `💧${Math.round(Number(omRes.daily.relative_humidity_2m_mean[i]))}%` : "");
+    daysHtml += `<div class="day-row ${i === tIdx ? "day-selected" : ""}" data-idx="${i}"><div class="day-date ${dCls}">${dt.getMonth() + 1}/${dt.getDate()}(${wdArr[wd]}${(!isEn && hName) ? "祝" : ""})${i === tIdx ? `<span class="today-tag">${esc(tx.todayTag)}</span>` : ""}</div><div class="day-icon">${ic}</div><div class="day-desc">${esc(wDesc)}</div><div class="day-temp"><span style="color:#FCA5A5">${mx}°</span>/<span style="color:#93C5FD">${mn}°</span></div><div class="day-metric">${met}</div><div class="day-prob">${prDisp}</div><div class="day-arrow">›</div></div>`;
+  }
+
+  const [twIc, twTxt] = getWmo(omRes.daily.weather_code?.[tIdx]);
+  const twMax = Math.round(Number(omRes.daily.temperature_2m_max?.[tIdx] ?? 0));
+  const twMin = Math.round(Number(omRes.daily.temperature_2m_min?.[tIdx] ?? 0));
+  const twProbRaw = omRes.daily.precipitation_probability_max?.[tIdx];
+  const twSubChip = twProbRaw != null ? `☔${Math.round(Number(twProbRaw))}%` : `💧${Number(omRes.daily.precipitation_sum?.[tIdx] ?? 0).toFixed(1)}mm`;
+
+  const weatherSectionHtml = `
+    <details class="weather-fold" id="weatherFold">
+      <summary class="weather-fold-sum">
+        <span class="wf-left">${twIc} <span>${isEn ? `${esc(areaName)} Weather: ` : `${esc(areaName)}の天気：`}${esc(twTxt)}</span> <span style="color:#FCA5A5;">${twMax}°</span>/<span style="color:#93C5FD;">${twMin}°</span> <span style="color:#7DD3FC;">${twSubChip}</span></span>
+        <span class="wf-arrow"></span>
+      </summary>
+      <div>
+        <div id="forecastTop"><div id="heroSlot"></div><div id="hourlySlot"></div></div>
+        <div class="card"><div class="sec-title"><span>${esc(tx.daysTitle)}</span><span class="sec-hint">${esc(tx.daysHint)}</span></div><div id="daysList">${daysHtml}</div></div>
+      </div>
+    </details>`;
+
+  let ctaHtml = "";
+  if (allowTel) ctaHtml += `<a class="cta-btn cta-tel" href="tel:${esc(telHref)}">${esc(tx.ctaTel(facName, effTel))}</a>`;
+  if (allowEmail) ctaHtml += `<a class="cta-btn cta-mail" href="mailto:${esc(cleanEmail)}">${esc(tx.ctaMail(facName))}</a>`;
+  if (hasHp) ctaHtml += `<a class="cta-btn cta-hp" href="${esc(effHp)}" target="_blank" rel="noopener noreferrer">${esc(tx.ctaHp)}</a>`;
+
+  const shareCardHtml = showQrCard
+    ? `<div class="share-card"><div class="share-title">${esc(tx.shareTitle)}</div><div class="share-desc">${esc(tx.shareDesc)}</div><div class="share-btns"><button type="button" class="share-btn share-btn-qr" id="btnShowQr">${esc(tx.shareBtnQr)}</button><button type="button" class="share-btn share-btn-link" id="btnShareLink">${esc(tx.shareBtnLink)}</button></div></div>`
+    : "";
+
+  const footerHtml = isEn
+    ? `Tap Share → "Add to Home Screen" for instant access to booking & store updates.<br/>Weather: MET Norway${inJapan ? " / Warnings: JMA" : ""}`
+    : `スマホの「共有 → ホーム画面に追加」で、いつでも予約や営業案内をすぐ開けます。<br/>気象予報: MET Norway${inJapan ? " / 警報・注意報: 気象庁" : ""}`;
+
+  appEl.innerHTML = `
+    <div class="header"><div class="header-top">
+      <div style="min-width:0;">
+        <div class="fac-name"><img class="fac-icon" src="/sites/${esc(slug)}.png" alt="" onerror="this.onerror=null;this.src='/icon-192.png'"/><span>${esc(facName)}</span></div>
+        <div class="fac-sub"><span>${esc(areaName)}</span><span class="pill">${isEn ? "🍽️ Booking & Weather" : "🍽️ 予約＆お天気"}</span></div>
+      </div>
+      <div class="hdr-actions">${allowEnToggle ? `<button class="btn-lang" id="btnLangToggle">${isEn ? "日本語" : "EN"}</button>` : ""}<button class="btn-refresh" id="btnReload">🔄 ${esc(nowHm)}</button></div>
+    </div></div>
+    ${isCachedView ? `<div class="offline-pill" id="offlinePill">${esc(tx.offlinePre(nowHm))}</div>` : ""}
+    <div class="nav-bar-main" id="navBarMain">${buildNavHtml()}</div>
+    <div class="nav-bar-sub">${subBarHtml}</div>
+    ${warnHtml}${noteHtml}
+    <div id="diningCardSlot"></div>
+    ${weatherSectionHtml}
+    ${ctaHtml ? `<div class="cta-group">${ctaHtml}</div>` : ""}
+    ${shareCardHtml}
+    <div class="footer-note">${footerHtml}</div>
+    <div class="biyori-credit"><a href="/about/">Powered by biyori</a></div>`;
+
+  const langBtn = document.getElementById("btnLangToggle");
+  if (langBtn) {
+    langBtn.onclick = () => {
+      currentLang = isEn ? "ja" : "en"; lsSet(LANG_STORAGE_KEY, currentLang);
+      if (currentBundle) renderApp(currentBundle, currentIsCached, currentCachedHm);
+    };
+  }
+  document.getElementById("btnReload").onclick = () => {
+    if (window.BiyoriDining) window.BiyoriDining.resetCache();
+    init(true);
+  };
+
+  const btnJumpDining = document.getElementById("btnJumpDining");
+  if (btnJumpDining) {
+    btnJumpDining.onclick = () => document.getElementById("diningCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  if (window.BiyoriDining) {
+    window.BiyoriDining.mount({ slug, site, lang: currentLang });
+  }
+
+  const bindNavEvents = () => {
+    const setupBtn = document.getElementById("btnHomeSetup"), editBtn = document.getElementById("btnHomeEdit");
+    const refreshNav = () => { const nb = document.getElementById("navBarMain"); if (nb) { nb.innerHTML = buildNavHtml(); bindNavEvents(); } };
+    if (setupBtn) setupBtn.onclick = () => openHomeModal(refreshNav);
+    if (editBtn) editBtn.onclick = () => openHomeModal(refreshNav);
+  };
+  bindNavEvents();
+
+  const btnShowQr = document.getElementById("btnShowQr");
+  if (btnShowQr) btnShowQr.onclick = () => openQrModal(facName, areaName, shareUrl);
+  const btnShareLink = document.getElementById("btnShareLink");
+  if (btnShareLink) {
+    btnShareLink.onclick = async () => {
+      const copyFallback = async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(shareUrl);
+          else { const ta = document.createElement("textarea"); ta.value = shareUrl; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+          const orig = btnShareLink.textContent; btnShareLink.textContent = tx.shareCopied; setTimeout(() => { btnShareLink.textContent = orig; }, 1800);
+        } catch (_) {}
+      };
+      if (navigator.share) { try { await navigator.share({ title: document.title, url: shareUrl }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
+      await copyFallback();
+    };
+  }
+
+  const likeBtn = document.getElementById("btnNoteLike");
+  if (likeBtn && !likeBtn.disabled) {
+    likeBtn.onclick = async () => {
+      const nid = likeBtn.dataset.nid; likeBtn.disabled = true; likeBtn.classList.add("liked"); likeBtn.textContent = tx.likeThanks; markNoteLiked(nid);
+      try { await fetch("/api/note", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: slug, action: "like", note_id: nid }) }); } catch (_) {}
+      setTimeout(() => { likeBtn.textContent = tx.likeDone; }, 1400);
+    };
+  }
+  const moreBtn = document.getElementById("btnNoteMore"), logList = document.getElementById("noteLogList");
+  if (moreBtn && logList) {
+    const olderCount = activeNotes.slice(1, 5).length;
+    moreBtn.onclick = () => { const open = logList.style.display === "none"; logList.style.display = open ? "flex" : "none"; moreBtn.textContent = open ? tx.noteMoreClose : tx.noteMoreOpen(olderCount); };
+  }
+
+  const heroSlot = document.getElementById("heroSlot"), hourlySlot = document.getElementById("hourlySlot"), daysListEl = document.getElementById("daysList");
+  const renderSelectedDay = (dayIdx, scrollToTop = false) => {
+    activeDayIdx = dayIdx;
+    const ds = dTimes[dayIdx], dt = parseLocalIso(ds) || new Date(ds + "T00:00:00"), wd = wdArr[dt.getDay()];
+    const hName = (!isEn && inJapan && holidays && holidays[ds]) ? holidays[ds] : "";
+    const dateLabel = `${dt.getMonth() + 1}/${dt.getDate()}(${wd}${hName ? "・" + hName : ""})`, isTodaySel = dayIdx === tIdx;
+    const [tIcon, tText] = getWmo(omRes.daily.weather_code[dayIdx]);
+    const tMax = Number(omRes.daily.temperature_2m_max[dayIdx]).toFixed(1), tMin = Number(omRes.daily.temperature_2m_min[dayIdx]).toFixed(1);
+    const rawTProb = omRes.daily.precipitation_probability_max?.[dayIdx];
+    const tSnow = Number(omRes.daily.snowfall_sum?.[dayIdx] ?? 0).toFixed(1), tRain = Number(omRes.daily.precipitation_sum?.[dayIdx] ?? 0).toFixed(1);
+    const tHum = omRes.daily.relative_humidity_2m_mean?.[dayIdx];
+    const secondMetricHtml = rawTProb != null
+      ? `${esc(tx.probLbl)}: <b>${Math.round(Number(rawTProb))}%</b>`
+      : (isSnow ? `${esc(tx.rainLbl)}: <b>${tRain} mm</b>` : `💧 ${isEn ? "Humidity" : "湿度"}: <b>${tHum != null ? Math.round(Number(tHum)) + "%" : "-"}</b>`);
+    const tWind = getWind(omRes.daily.wind_direction_10m_dominant?.[dayIdx], omRes.daily.wind_speed_10m_max?.[dayIdx]);
+    const sr = String(omRes.daily.sunrise?.[dayIdx] || "").slice(-5) || "--:--", ss = String(omRes.daily.sunset?.[dayIdx] || "").slice(-5) || "--:--";
+    heroSlot.innerHTML = `<div class="card ${isSnow ? "hero-snow" : "hero-green"}"><div class="hero-date-bar"><span>${esc(isTodaySel ? tx.heroToday(dateLabel) : tx.heroDay(dateLabel))}</span>${isTodaySel ? "" : `<button class="btn-today" id="btnBackToday">${esc(tx.backToday)}</button>`}</div><div class="hero-top"><div style="display:flex;align-items:center;gap:8px;min-width:0;"><span style="font-size:1.95rem;line-height:1;">${tIcon}</span><span style="font-size:1.12rem;font-weight:800;">${esc(tText)}</span></div><div style="font-size:1.22rem;font-weight:800;white-space:nowrap;"><span style="color:#FCA5A5">${tMax}℃</span> <span style="color:#94A3B8">/</span> <span style="color:#93C5FD">${tMin}℃</span></div></div><div class="hero-grid"><div>${isSnow ? `${esc(tx.snowLbl)}: <b>${tSnow} cm</b>` : `${esc(tx.rainLbl)}: <b>${tRain} mm</b>`}</div><div>${secondMetricHtml}</div><div>${esc(tx.windLbl)}: <b>${tWind.arrow} ${esc(tWind.text)}</b></div><div>🌅 ${sr} / 🌄 ${ss}</div></div></div>`;
+    const backBtn = document.getElementById("btnBackToday"); if (backBtn) backBtn.onclick = () => renderSelectedDay(tIdx, false);
+    const chart = buildHourlySvg(omRes.hourly || {}, isSnow, siteNow, isTodaySel ? null : ds);
+    hourlySlot.innerHTML = `<div class="card"><div class="sec-title"><span>${esc(isTodaySel ? tx.hourlyToday : tx.hourlyDay(dateLabel))}</span><span class="sec-hint">${esc(tx.swipeHint)}</span></div><div class="chart-scroll" id="chartScroll">${chart.html}</div></div>`;
+    const cs = document.getElementById("chartScroll"); if (cs) cs.scrollLeft = chart.initScrollX;
+    daysListEl.querySelectorAll(".day-row").forEach((el) => el.classList.toggle("day-selected", Number(el.dataset.idx) === dayIdx));
+    if (scrollToTop) document.getElementById("forecastTop")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  daysListEl.querySelectorAll(".day-row").forEach((rowEl) => { rowEl.onclick = () => renderSelectedDay(Number(rowEl.dataset.idx), true); });
+  renderSelectedDay(tIdx, false);
+
+  const wfEl = document.getElementById("weatherFold");
+  if (wfEl) wfEl.ontoggle = () => { if (wfEl.open) renderSelectedDay(activeDayIdx, false); };
+}
+
+async function init(forceReload = false) {
+  const mySeq = ++renderSeq;
+  const tx = L();
+  const pathMatch = location.pathname.match(/^\/p\/([a-zA-Z0-9_-]+)\/?$/);
+  const params = new URLSearchParams(location.search);
+  const rawSlug = (pathMatch ? pathMatch[1] : (params.get("s") || "demo")).trim();
+  const slug = rawSlug.replace(/[^a-zA-Z0-9_-]/g, "") || "demo";
+  const cacheKey = `biyori_dn_bundle_v1_${slug}`;
+  const appEl = document.getElementById("app");
+
+  let hadCache = false;
+  if (!forceReload) {
+    try {
+      const rawCache = lsGet(cacheKey);
+      if (rawCache) {
+        const parsed = JSON.parse(rawCache);
+        if (parsed?.site && parsed?.omRes?.daily) { hadCache = true; renderApp(parsed, true, parsed.savedHm || ""); }
+      }
+    } catch (_) {}
+  }
+
+  let site;
+  try {
+    const r = await fetch(`/sites/${slug}.json?v=${Math.floor(Date.now() / 300000)}`);
+    if (!r.ok) throw new Error("not found");
+    site = await r.json();
+  } catch (_) {
+    if (hadCache) { const op = document.getElementById("offlinePill"); if (op) op.textContent = L().offlineKeep; return; }
+    appEl.innerHTML = `<div class="err-box">${tx.errNotFound(esc(slug))}</div>`; return;
+  }
+
+  const latNum = Number(site.lat), lonNum = Number(site.lon), inJapan = isInJapan(latNum, lonNum);
+  const weatherUrl = `/api/weather?lat=${encodeURIComponent(site.lat)}&lon=${encodeURIComponent(site.lon)}`
+    + (site.elevation ? `&ele=${encodeURIComponent(site.elevation)}` : "");
+  const warnPromise = (inJapan && site.jma_area?.office_code && site.jma_area?.city_code)
+    ? fetch(`/api/warning?office=${encodeURIComponent(site.jma_area.office_code)}&city=${encodeURIComponent(site.jma_area.city_code)}&name=${encodeURIComponent(site.jma_area.city_name || "")}`).then((r) => r.json()).catch(() => null)
+    : Promise.resolve(null);
+  const holPromise = inJapan ? fetchHolidaysJpCached() : Promise.resolve({});
+  const notePromise = fetch(`/api/note?id=${encodeURIComponent(slug)}`).then((r) => r.json()).catch(() => null);
+  const pubOptsPromise = fetch(`/api/pub_opts?id=${encodeURIComponent(slug)}`).then((r) => r.json()).catch(() => null);
+
+  const [omRes, holidays, warnRes, noteRes, pubOptsRes] = await Promise.all([
+    fetch(weatherUrl).then((r) => r.json()).catch(() => null), holPromise, warnPromise, notePromise, pubOptsPromise
+  ]);
+  if (mySeq !== renderSeq) return;
+  if (!omRes || !omRes.daily) {
+    if (hadCache) { const op = document.getElementById("offlinePill"); if (op) op.textContent = L().netWarnKeep; return; }
+    appEl.innerHTML = `<div class="err-box">${esc(L().errWeather)}</div>`; return;
+  }
+
+  const siteNow = getSiteNow(omRes);
+  const savedHm = `${String(siteNow.getHours()).padStart(2, "0")}:${String(siteNow.getMinutes()).padStart(2, "0")}`;
+  const bundle = { slug, site, omRes, holidays, warnRes, noteRes, pubOptsRes, savedHm };
+  lsSet(cacheKey, JSON.stringify(bundle));
+  renderApp(bundle, false, savedHm);
+}
+
+init(false);
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+</script>
+
+</body>
+</html>

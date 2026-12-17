@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1E293B" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>店舗管理｜オーナー専用</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 12px 12px 44px;
+      background: linear-gradient(180deg, #1E293B 0%, #0F172A 45%, #0B1120 100%);
+      color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+    .hdr {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .hdr-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hdr-right { display: flex; align-items: center; gap: 6px; }
+    .hdr-reload-btn {
+      padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.55);
+      background: rgba(2, 132, 199, 0.22); color: #E0F2FE;
+      font-size: 0.72rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
+    }
+    .hdr-reload-btn:active { background: rgba(2, 132, 199, 0.5); }
+    .hdr-reload-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .badge-owner {
+      display: inline-block; background: rgba(251, 191, 36, 0.2); color: #FDE68A;
+      border: 1px solid rgba(251, 191, 36, 0.5); border-radius: 999px;
+      padding: 2px 9px; font-size: 0.72rem; font-weight: 800;
+    }
+    .fac-name { font-size: 1.12rem; font-weight: 800; margin-top: 4px; word-break: break-word; display: flex; align-items: center; gap: 8px; }
+    .fac-icon { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #F7F5EF; }
+
+    /* トップ切替タブ */
+    .top-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .top-tab {
+      padding: 12px 8px; min-height: 48px; border-radius: 11px; font-size: 0.9rem; font-weight: 800;
+      border: 1px solid #475569; background: rgba(15, 23, 42, 0.85); color: #CBD5E1;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .top-tab.active {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      border-color: #38BDF8; color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35);
+    }
+
+    .likes-banner {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #D1FAE5;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .guide-strip {
+      background: rgba(2, 132, 199, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin-bottom: 9px;
+      font-size: 0.78rem;
+      color: #E0F2FE;
+      line-height: 1.45;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .sec-title { font-size: 0.88rem; font-weight: 800; color: #E2E8F0; margin: 0 0 8px; line-height: 1.35; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .mode-btn {
+      padding: 10px 8px; min-height: 52px; border-radius: 10px; font-size: 0.78rem; font-weight: 800;
+      border: 1px solid #475569; background: #0F172A; color: #CBD5E1; cursor: pointer;
+      line-height: 1.3; overflow-wrap: anywhere;
+    }
+    .mode-btn.active { background: #0284C7; border-color: #38BDF8; color: #FFFFFF; }
+    .stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stamp-btn {
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px;
+      padding: 10px 10px; min-height: 76px; border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(15, 23, 42, 0.85); color: #F8FAFC;
+      cursor: pointer; text-align: left; overflow-wrap: anywhere;
+      touch-action: manipulation;
+    }
+    .stamp-btn:active { background: rgba(2, 132, 199, 0.55); transform: scale(0.98); }
+    .stamp-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .stamp-lbl { font-size: 0.84rem; font-weight: 800; color: #F8FAFC; line-height: 1.25; }
+    .stamp-txt {
+      font-size: 0.71rem; font-weight: 500; color: #CBD5E1; line-height: 1.38;
+      display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    /* ⚡ 今の空席速報（1タップ即投稿） */
+    .seat-quick-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(15, 23, 42, 0.92) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .seat-quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .seat-qbtn {
+      padding: 10px 8px; min-height: 44px; border-radius: 9px;
+      font-size: 0.79rem; font-weight: 800; cursor: pointer;
+      touch-action: manipulation; line-height: 1.25; text-align: center;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      background: rgba(6, 78, 59, 0.45); color: #ECFDF5;
+    }
+    .seat-qbtn:active { transform: scale(0.98); background: rgba(16, 185, 129, 0.5); }
+    .seat-qbtn.full {
+      border-color: rgba(248, 113, 113, 0.6);
+      background: rgba(127, 29, 29, 0.52); color: #FEE2E2;
+    }
+    .seat-qbtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* 小型折りたたみ設定パネル */
+    .note-mini-box {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+    }
+    .note-mini-box.open { border-color: rgba(56, 189, 248, 0.58); }
+    .note-mini-box.ai-on { border-color: rgba(52, 211, 153, 0.52); }
+    .note-mini-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .note-mini-title { font-size: 0.79rem; font-weight: 800; color: #E2E8F0; }
+    .note-mini-btn {
+      padding: 4px 10px; border-radius: 7px; font-size: 0.72rem; font-weight: 800;
+      border: 1px solid #475569; background: #1E293B; color: #F8FAFC; cursor: pointer; white-space: nowrap;
+    }
+    .stamp-edit-item {
+      background: rgba(30, 41, 59, 0.65); border: 1px solid #334155;
+      border-radius: 8px; padding: 8px; margin-top: 7px;
+    }
+    .stamp-edit-num { font-size: 0.7rem; font-weight: 800; color: #93C5FD; margin-bottom: 4px; }
+    .mini-in {
+      width: 100%; padding: 7px 8px; border-radius: 7px;
+      border: 1px solid #475569; background: #0B1120; color: #FFFFFF;
+      font-size: 0.82rem; font-family: inherit;
+    }
+    .mini-in:focus { outline: none; border-color: #38BDF8; }
+    .mini-acts { display: grid; grid-template-columns: 1.5fr 1fr; gap: 6px; margin-top: 9px; }
+    .ai-chk-row {
+      display: flex; align-items: center; gap: 7px; margin: 9px 0 7px;
+      font-size: 0.8rem; font-weight: 800; color: #F8FAFC; cursor: pointer;
+    }
+
+    /* フォーム共通（dining-owner.js でも使用） */
+    .lbl { display: block; font-size: 0.76rem; color: #CBD5E1; font-weight: 700; margin-bottom: 4px; }
+    .txt-area, .txt-in {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid #475569; background: #0F172A; color: #FFFFFF;
+      font-size: 1rem; font-family: inherit; line-height: 1.4;
+    }
+    .txt-area { min-height: 82px; resize: vertical; }
+    .txt-area:focus, .txt-in:focus { outline: none; border-color: #38BDF8; }
+    .chip-btn {
+      padding: 10px 4px; border-radius: 9px; border: 1px solid #475569;
+      background: #0F172A; color: #CBD5E1; font-size: 0.83rem; font-weight: 800; cursor: pointer;
+      touch-action: manipulation;
+    }
+    .chip-btn.on { background: #0284C7; border-color: #38BDF8; color: #FFFFFF; }
+    .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .stepper-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .stepper {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #0F172A; border: 1px solid #475569; border-radius: 10px; padding: 4px 6px;
+    }
+    .step-b {
+      width: 38px; height: 38px; border-radius: 8px; border: 0;
+      background: #1E293B; color: #F8FAFC; font-size: 1.1rem; font-weight: 800; cursor: pointer;
+    }
+    .step-v { font-size: 0.95rem; font-weight: 800; }
+    .hol-badge {
+      font-size: 0.67rem; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.22); color: #FECACA; border: 1px solid rgba(248, 113, 113, 0.45);
+    }
+    .guest-pill {
+      font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18); color: #A7F3D0; border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .char-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin: 6px 0 8px; font-size: 0.74rem; color: #94A3B8;
+    }
+    .note-hint { margin-top: 8px; font-size: 0.73rem; line-height: 1.45; color: #94A3B8; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
+    .btn-ai {
+      padding: 13px 10px; min-height: 48px; border-radius: 10px; font-size: 0.86rem; font-weight: 800;
+      border: 1px solid #64748B; background: #1E293B; color: #FDE68A; cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-send {
+      padding: 14px 10px; min-height: 50px; border-radius: 10px; font-size: 0.94rem; font-weight: 800;
+      border: 0; background: #F59E0B; color: #0F172A; cursor: pointer; width: 100%;
+      touch-action: manipulation; line-height: 1.3;
+    }
+    .btn-send:disabled, .btn-ai:disabled { opacity: 0.55; cursor: not-allowed; }
+    .draft-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .draft-item {
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 9px; padding: 10px 11px; text-align: left; color: #F8FAFC; cursor: pointer;
+    }
+    .draft-lbl { font-size: 0.72rem; font-weight: 800; color: #FDE68A; margin-bottom: 3px; }
+    .draft-txt { font-size: 0.86rem; line-height: 1.45; }
+    .active-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(251, 191, 36, 0.35);
+      border-left: 4px solid #FBBF24; border-radius: 8px; padding: 10px; margin-bottom: 7px;
+    }
+    .active-en { font-size: 0.75rem; color: #CBD5E1; margin-top: 3px; line-height: 1.35; word-break: break-word; }
+    .active-meta { font-size: 0.72rem; color: #94A3B8; margin-top: 3px; }
+    .btn-del {
+      flex-shrink: 0; padding: 9px 12px; min-height: 40px; border-radius: 8px;
+      border: 1px solid rgba(239, 68, 68, 0.55); background: rgba(127, 29, 29, 0.5);
+      color: #FECACA; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-del:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .staff-qr-wrap {
+      width: 216px; height: 216px; margin: 0 auto; background: #FFFFFF;
+      padding: 8px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    }
+    .staff-qr-wrap svg { width: 100%; height: 100%; display: block; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+      max-width: 92vw; text-align: center;
+      background: #0284C7; color: #FFF; padding: 11px 18px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      z-index: 100; display: none;
+    }
+    .link-guest {
+      display: block; text-align: center; text-decoration: none; padding: 12px;
+      border-radius: 10px; border: 1px solid #475569; background: rgba(15,23,42,0.75);
+      color: #E2E8F0; font-size: 0.85rem; font-weight: 700;
+    }
+    .err-box {
+      background: #450A0A; border: 1px solid #EF4444; color: #FECACA;
+      padding: 14px; border-radius: 10px; font-size: 0.86rem; line-height: 1.5;
+    }
+    @media (max-width: 340px) {
+      .stamps, .btn-row, .stepper-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <div class="card" style="text-align:center; padding:28px; color:#94A3B8;">オーナー画面を読み込み中...</div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/dining-owner.js?v=14"></script>
+
+<script>
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+    return { "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c];
+  });
+}
+function showToast(msg, isErr) {
+  var el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.style.background = isErr ? "#DC2626" : "#059669";
+  el.style.display = "block";
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function() { el.style.display = "none"; }, 3200);
+}
+function getJstTodayYmd() {
+  var d = new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000);
+  var p = function(n) { return String(n).padStart(2, "0"); };
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+
+// 秘密トークンを外部APIへ一切送信しない純JSオフラインQR生成（Version 1〜6 / 最大134バイト対応）
+function buildOfflineQrSvg(text) {
+  var bytes = Array.from(new TextEncoder().encode(String(text || "")));
+  var SPECS = [
+    { v:1, n:21, totalData:19,  blocks:1, ec:7  },
+    { v:2, n:25, totalData:34,  blocks:1, ec:10 },
+    { v:3, n:29, totalData:55,  blocks:1, ec:15 },
+    { v:4, n:33, totalData:80,  blocks:1, ec:20 },
+    { v:5, n:37, totalData:108, blocks:1, ec:26 },
+    { v:6, n:41, totalData:136, blocks:2, ec:18 }
+  ];
+  var spec = SPECS.find(function(s) { return bytes.length <= s.totalData - 2; });
+  if (!spec) return "";
+
+  var EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  var x = 1;
+  for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x >= 256) x ^= 0x11d; }
+  for (i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+
+  var bits = [];
+  function pushBits(val, len) { for (var k = len - 1; k >= 0; k--) bits.push((val >> k) & 1); }
+  pushBits(0b0100, 4);
+  pushBits(bytes.length, 8);
+  bytes.forEach(function(b) { pushBits(b, 8); });
+  pushBits(0, Math.min(4, spec.totalData * 8 - bits.length));
+  while (bits.length % 8 !== 0) bits.push(0);
+
+  var dataCW = new Uint8Array(spec.totalData);
+  var ci = 0;
+  for (i = 0; i < bits.length; i += 8) {
+    var bv = 0;
+    for (var j = 0; j < 8; j++) bv = (bv << 1) | bits[i + j];
+    dataCW[ci++] = bv;
+  }
+  var pads = [0xec, 0x11];
+  for (var pi = 0; ci < spec.totalData; ci++, pi++) dataCW[ci] = pads[pi % 2];
+
+  var gen = new Uint8Array([1]);
+  for (i = 0; i < spec.ec; i++) {
+    var nxt = new Uint8Array(gen.length + 1);
+    for (j = 0; j < gen.length; j++) { nxt[j] ^= gen[j]; nxt[j + 1] ^= gfMul(gen[j], EXP[i]); }
+    gen = nxt;
+  }
+
+  var blockLen = spec.totalData / spec.blocks;
+  var dataBlocks = [], ecBlocks = [];
+  for (var b = 0; b < spec.blocks; b++) {
+    var dSlice = dataCW.subarray(b * blockLen, (b + 1) * blockLen);
+    var rem = new Uint8Array(blockLen + spec.ec);
+    rem.set(dSlice);
+    for (i = 0; i < blockLen; i++) {
+      var coef = rem[i];
+      if (coef !== 0) {
+        for (j = 0; j < gen.length; j++) rem[i + j] ^= gfMul(gen[j], coef);
+      }
+    }
+    dataBlocks.push(dSlice);
+    ecBlocks.push(rem.subarray(blockLen));
+  }
+
+  var allCW = new Uint8Array(spec.totalData + spec.ec * spec.blocks);
+  var outIdx = 0;
+  for (i = 0; i < blockLen; i++) {
+    for (b = 0; b < spec.blocks; b++) allCW[outIdx++] = dataBlocks[b][i];
+  }
+  for (i = 0; i < spec.ec; i++) {
+    for (b = 0; b < spec.blocks; b++) allCW[outIdx++] = ecBlocks[b][i];
+  }
+
+  var N = spec.n;
+  function makeBase() {
+    var mod = Array.from({ length: N }, function() { return new Uint8Array(N); });
+    var isFn = Array.from({ length: N }, function() { return new Uint8Array(N); });
+    function setFn(r, c, v) { if (r >= 0 && r < N && c >= 0 && c < N) { mod[r][c] = v ? 1 : 0; isFn[r][c] = 1; } }
+    function drawFinder(r0, c0) {
+      for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
+        var r = r0 + dr, c = c0 + dc;
+        if (r < 0 || r >= N || c < 0 || c >= N) continue;
+        var dark = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+        setFn(r, c, dark ? 1 : 0);
+      }
+    }
+    drawFinder(0, 0); drawFinder(0, N - 7); drawFinder(N - 7, 0);
+    for (var k = 8; k < N - 8; k++) { setFn(6, k, k % 2 === 0 ? 1 : 0); setFn(k, 6, k % 2 === 0 ? 1 : 0); }
+    if (spec.v >= 2) {
+      var ac = N - 7;
+      for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) {
+        setFn(ac + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1 ? 1 : 0);
+      }
+    }
+    setFn(4 * spec.v + 9, 8, 1);
+    for (k = 0; k <= 8; k++) { if (!isFn[8][k]) setFn(8, k, 0); if (!isFn[k][8]) setFn(k, 8, 0); }
+    for (k = N - 8; k < N; k++) { if (!isFn[8][k]) setFn(8, k, 0); if (k >= N - 7 && !isFn[k][8]) setFn(k, 8, 0); }
+    return { mod: mod, isFn: isFn };
+  }
+  var maskFn = [
+    function(r,c){return (r+c)%2===0;}, function(r,c){return r%2===0;},
+    function(r,c){return c%3===0;}, function(r,c){return (r+c)%3===0;},
+    function(r,c){return (Math.floor(r/2)+Math.floor(c/3))%2===0;},
+    function(r,c){return ((r*c)%2+(r*c)%3)===0;},
+    function(r,c){return (((r*c)%2+(r*c)%3)%2)===0;},
+    function(r,c){return (((r+c)%2+(r*c)%3)%2)===0;}
+  ];
+  function writeFormat(mod, m) {
+    var d = (1 << 3) | m, r = d << 10;
+    for (var k = 14; k >= 10; k--) if ((r >> k) & 1) r ^= (0x537 << (k - 10));
+    var fmt = ((d << 10) | r) ^ 0x5412;
+    var c1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    var c2 = [[N-1,8],[N-2,8],[N-3,8],[N-4,8],[N-5,8],[N-6,8],[N-7,8],[8,N-8],[8,N-7],[8,N-6],[8,N-5],[8,N-4],[8,N-3],[8,N-2],[8,N-1]];
+    for (k = 0; k < 15; k++) {
+      var bit = (fmt >> (14 - k)) & 1;
+      mod[c1[k][0]][c1[k][1]] = bit;
+      mod[c2[k][0]][c2[k][1]] = bit;
+    }
+  }
+  function scoreBoard(mod) {
+    var pen = 0, dark = 0;
+    for (var r = 0; r < N; r++) {
+      var runR = 1, runC = 1;
+      for (var c = 0; c < N; c++) {
+        if (mod[r][c]) dark++;
+        if (c > 0) {
+          if (mod[r][c] === mod[r][c - 1]) { runR++; if (runR === 5) pen += 3; else if (runR > 5) pen += 1; } else runR = 1;
+          if (mod[c][r] === mod[c - 1][r]) { runC++; if (runC === 5) pen += 3; else if (runC > 5) pen += 1; } else runC = 1;
+        }
+        if (r < N - 1 && c < N - 1) {
+          var s = mod[r][c] + mod[r][c+1] + mod[r+1][c] + mod[r+1][c+1];
+          if (s === 0 || s === 4) pen += 3;
+        }
+      }
+    }
+    return pen + Math.floor(Math.abs((dark * 100) / (N * N) - 50) / 5) * 10;
+  }
+
+  var bestMod = null, bestPen = Infinity;
+  for (var m = 0; m < 8; m++) {
+    var base = makeBase(), mod = base.mod, isFn = base.isFn;
+    var bitIdx = 0, up = true;
+    for (var col = N - 1; col >= 1; col -= 2) {
+      if (col === 6) col--;
+      for (var step = 0; step < N; step++) {
+        var row = up ? (N - 1 - step) : step;
+        for (var dx = 0; dx < 2; dx++) {
+          var c = col - dx;
+          if (!isFn[row][c]) {
+            var bit = bitIdx < allCW.length * 8 ? ((allCW[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1) : 0;
+            bitIdx++;
+            mod[row][c] = bit ^ (maskFn[m](row, c) ? 1 : 0);
+          }
+        }
+      }
+      up = !up;
+    }
+    writeFormat(mod, m);
+    var p = scoreBoard(mod);
+    if (p < bestPen) { bestPen = p; bestMod = mod; }
+  }
+  var q = 4, vb = N + q * 2, path = "";
+  for (var rr = 0; rr < N; rr++) {
+    for (var cc = 0; cc < N; cc++) {
+      if (bestMod[rr][cc]) path += "M" + (cc + q) + "," + (rr + q) + "h1v1h-1z";
+    }
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vb + " " + vb + '" shape-rendering="crispEdges"><rect width="' + vb + '" height="' + vb + '" fill="#FFFFFF"/><path fill="#000000" d="' + path + '"/></svg>';
+}
+
+var DINING_SEAT_QUICK = [
+  {
+    label: "🟢 ただいま空席あり",
+    ja: "ただいまお席に余裕がございます！お気軽にどうぞ。",
+    en: "Tables available right now — walk-ins welcome!",
+    isFull: false
+  },
+  {
+    label: "🟢 テーブル1卓空き",
+    ja: "ただいまテーブル1卓空きました！ご来店お待ちしております。",
+    en: "1 table just opened up! Feel free to drop by.",
+    isFull: false
+  },
+  {
+    label: "🟢 カウンター空きあり",
+    ja: "カウンター席に空きが出ました！一杯だけでもお気軽にどうぞ。",
+    en: "Counter seats available now — stop by for a drink!",
+    isFull: false
+  },
+  {
+    label: "🔴 ただいま満席",
+    ja: "ただいま満席となっております。空き次第またお知らせいたします。",
+    en: "Currently full. We will post as soon as seats open up!",
+    isFull: true
+  }
+];
+
+var params = new URLSearchParams(location.search);
+var ownerPathMatch = location.pathname.match(/^\/owner\/([a-zA-Z0-9_-]+)\/?$/);
+var slug = (ownerPathMatch ? ownerPathMatch[1] : (params.get("id") || "")).replace(/[^a-zA-Z0-9_-]/g, "");
+var token = (params.get("k") || "").replace(/[^A-Za-z0-9_-]/g, "");
+var appEl = document.getElementById("app");
+
+var state = {
+  site: null,
+  activeTab: params.get("tab") === "note" ? "note" : "cal",
+  mode: "daily",
+  activeNotes: [],
+  recentLikes: 0,
+  noteTitle: "店主のひと言",
+  customStamps: null,
+  stampsPanelOpen: false,
+  stampsDraft: [],
+  aiConfig: { enabled: false, source: "off", has_owner_key: false, masked_key: "" },
+  aiPanelOpen: false,
+  aiDraftEnabled: false,
+  aiDraftKey: "",
+  weatherCtx: {},
+  isSubmitting: false,
+  refreshing: false,
+  staffQrOpen: false,
+  lastUpdatedHm: ""
+};
+
+function postApi(payload) {
+  var bodyObj = Object.assign({ id: slug, token: token }, payload);
+  return fetch("/api/note", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(bodyObj)
+  }).then(function(res) {
+    return res.json().catch(function() { return {}; }).then(function(data) {
+      return { status: res.status, data: data };
+    });
+  });
+}
+
+// MET Norway プロキシ（/api/weather）経由でAI下書き用の当日天気を取得
+function fetchWeatherBrief(site) {
+  var wUrl = "/api/weather?lat=" + encodeURIComponent(site.lat)
+    + "&lon=" + encodeURIComponent(site.lon)
+    + (site.elevation ? "&ele=" + encodeURIComponent(site.elevation) : "");
+  var jmaArea = site.jma_area || {};
+  var warnReq = (jmaArea.office_code && jmaArea.city_code)
+    ? fetch("/api/warning?office=" + encodeURIComponent(jmaArea.office_code) + "&city=" + encodeURIComponent(jmaArea.city_code) + "&name=" + encodeURIComponent(jmaArea.city_name || ""))
+        .then(function(r) { return r.json(); }).catch(function() { return null; })
+    : Promise.resolve(null);
+
+  return Promise.all([
+    fetch(wUrl).then(function(r) { return r.json(); }).catch(function() { return null; }),
+    warnReq
+  ]).then(function(arr) {
+    var om = arr[0];
+    var warn = arr[1];
+    var d = (om && om.daily) ? om.daily : {};
+    var todayStr = getJstTodayYmd();
+    var idx = Array.isArray(d.time) ? d.time.indexOf(todayStr) : -1;
+    if (idx < 0) idx = 0;
+    var wmoMap = { 0:"快晴",1:"晴れ",2:"晴時々曇",3:"曇り",45:"霧",61:"小雨",63:"雨",65:"大雨",71:"小雪",73:"雪",75:"大雪",80:"にわか雨",85:"にわか雪",86:"強い雪" };
+    var code = Number((d.weather_code && d.weather_code[idx] != null) ? d.weather_code[idx] : 3);
+    var wItems = (warn && Array.isArray(warn.items)) ? warn.items : [];
+    var warnNames = wItems.map(function(x) { return x.name; }).join("・") || "なし";
+    return {
+      area_name: site.area_name || "周辺",
+      weather_text: wmoMap[code] || "曇り",
+      max_t: (d.temperature_2m_max && d.temperature_2m_max[idx] != null) ? Number(d.temperature_2m_max[idx]).toFixed(1) : "-",
+      min_t: (d.temperature_2m_min && d.temperature_2m_min[idx] != null) ? Number(d.temperature_2m_min[idx]).toFixed(1) : "-",
+      snow_cm: Number((d.snowfall_sum && d.snowfall_sum[idx]) || 0),
+      rain_mm: Number((d.precipitation_sum && d.precipitation_sum[idx]) || 0),
+      warn_text: warnNames
+    };
+  }).catch(function() {
+    return { area_name: site.area_name || "周辺" };
+  });
+}
+
+function getDefaultStamps4(site) {
+  var base;
+  if (site && Array.isArray(site.quick_stamps) && site.quick_stamps.length > 0) {
+    base = site.quick_stamps.map(function(s) {
+      return { label: String((s && s.label) || ""), text: String((s && s.text) || "") };
+    });
+  } else {
+    base = [
+      { label: "🍽️ 本日営業中！", text: "本日も元気に営業しております！ご来店お待ちしております。" },
+      { label: "✨ 本日のおすすめ", text: "本日のおすすめメニューをご用意しています！お気軽にお声がけください。" },
+      { label: "📞 当日予約OK", text: "本日のお席はまだ余裕があります！直前でもお電話でお気軽にご確認いただけます。" },
+      { label: "🌙 今夜もゆっくり", text: "今夜もゆっくりお過ごしいただけます。お仕事帰りの一杯も大歓迎です！" }
+    ];
+  }
+  while (base.length < 4) base.push({ label: "", text: "" });
+  return base.slice(0, 4);
+}
+
+function resolveStamps(site) {
+  var list = Array.isArray(state.customStamps)
+    ? state.customStamps.slice(0, 4).map(function(s) {
+        return { label: String((s && s.label) || ""), text: String((s && s.text) || "") };
+      })
+    : getDefaultStamps4(site);
+  while (list.length < 4) list.push({ label: "", text: "" });
+  return list;
+}
+
+function refreshAllOwnerData() {
+  if (state.refreshing || state.isSubmitting) return;
+  state.refreshing = true;
+  render();
+  var tasks = [postApi({ action: "verify" }).catch(function() { return null; })];
+  if (window.BiyoriDiningOwner) tasks.push(window.BiyoriDiningOwner.reload());
+  Promise.all(tasks).then(function(arr) {
+    state.refreshing = false;
+    var vRes = arr[0];
+    if (vRes && vRes.data && vRes.data.ok) {
+      state.activeNotes = vRes.data.active_notes || [];
+      state.recentLikes = Number(vRes.data.recent_likes || 0);
+      if (vRes.data.note_title) state.noteTitle = vRes.data.note_title;
+      state.customStamps = Array.isArray(vRes.data.quick_stamps) ? vRes.data.quick_stamps : null;
+      if (vRes.data.ai_config) state.aiConfig = vRes.data.ai_config;
+    }
+    var nowD = new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000);
+    state.lastUpdatedHm = String(nowD.getHours()).padStart(2, "0") + ":" + String(nowD.getMinutes()).padStart(2, "0");
+    showToast("🔄 最新情報に更新しました", false);
+    render();
+  }).catch(function() {
+    state.refreshing = false;
+    showToast("通信エラーが発生しました", true);
+    render();
+  });
+}
+
+function buildHeaderAndTabsHtml() {
+  var site = state.site;
+  return (
+    '<div class="hdr">' +
+      '<div class="hdr-top">' +
+        '<span class="badge-owner">🔒 オーナー専用</span>' +
+        '<div class="hdr-right">' +
+          '<span style="font-size:0.74rem;color:#94A3B8;">' + esc(site.area_name || "") + "</span>" +
+          '<button type="button" class="hdr-reload-btn" id="btnHdrRefresh"' + (state.refreshing ? " disabled" : "") + ">" +
+            (state.refreshing ? "更新中..." : ("🔄 " + (state.lastUpdatedHm || "更新"))) +
+          "</button>" +
+        "</div>" +
+      "</div>" +
+      '<div class="fac-name"><img class="fac-icon" src="/sites/' + esc(slug) + '.png" alt="" onerror="this.onerror=null;this.src=\'/icon-192.png\'"/><span>' + esc(site.name) + "</span></div>" +
+    "</div>" +
+    '<div class="top-tabs">' +
+      '<button class="top-tab ' + (state.activeTab === "note" ? "active" : "") + '" id="tabNote">💬 ひと言投稿</button>' +
+      '<button class="top-tab ' + (state.activeTab === "cal" ? "active" : "") + '" id="tabCal">🍽️ 予約・席管理</button>' +
+    "</div>"
+  );
+}
+
+function buildStampsEditPanelHtml(stamps) {
+  if (!state.stampsPanelOpen) {
+    return (
+      '<div class="note-mini-box">' +
+        '<div class="note-mini-hdr">' +
+          '<span class="note-mini-title">✏️ 即投稿ボタン（4マス）を編集</span>' +
+          '<button type="button" class="note-mini-btn" id="btnToggleStampsPanel">編集</button>' +
+        "</div>" +
+      "</div>"
+    );
+  }
+  var draft = (Array.isArray(state.stampsDraft) && state.stampsDraft.length === 4) ? state.stampsDraft : stamps;
+  var rowsHtml = draft.map(function(s, i) {
+    return (
+      '<div class="stamp-edit-item">' +
+        '<div class="stamp-edit-num">マス ' + (i + 1) + "</div>" +
+        '<input type="text" class="mini-in" data-se-lbl="' + i + '" maxlength="24" placeholder="見出し（例：🍽️ 本日営業中！）" value="' + esc(s.label) + '" style="margin-bottom:5px;" />' +
+        '<input type="text" class="mini-in" data-se-txt="' + i + '" maxlength="80" placeholder="タップ時に投稿される文章（80文字以内）" value="' + esc(s.text) + '" />' +
+      "</div>"
+    );
+  }).join("");
+
+  return (
+    '<div class="note-mini-box open">' +
+      '<div class="note-mini-hdr">' +
+        '<span class="note-mini-title" style="color:#7DD3FC;">✏️ 即投稿ボタン（4マス）を編集</span>' +
+        '<button type="button" class="note-mini-btn" id="btnToggleStampsPanel">閉じる</button>' +
+      "</div>" +
+      rowsHtml +
+      '<div class="mini-acts">' +
+        '<button type="button" class="btn-send" id="btnSaveStamps" style="min-height:40px;padding:8px;font-size:0.82rem;">💾 4マスを保存</button>' +
+        '<button type="button" class="note-mini-btn" id="btnResetStamps" style="min-height:40px;">↩ 初期値へ戻す</button>' +
+      "</div>" +
+    "</div>"
+  );
+}
+
+function buildAiConfigPanelHtml() {
+  var ai = state.aiConfig || { enabled: false, source: "off", has_owner_key: false, masked_key: "" };
+  var statusTxt = ai.enabled
+    ? (ai.source === "owner" ? "ON（オーナーAPIキー稼働中）" : "ON（システム設定）")
+    : "OFF（通常オフ）";
+  var statusColor = ai.enabled ? "#6EE7B7" : "#94A3B8";
+
+  if (!state.aiPanelOpen) {
+    return (
+      '<div class="note-mini-box' + (ai.enabled ? " ai-on" : "") + '">' +
+        '<div class="note-mini-hdr">' +
+          '<span class="note-mini-title" style="color:' + statusColor + ';">🤖 AI下書き・英訳：' + esc(statusTxt) + "</span>" +
+          '<button type="button" class="note-mini-btn" id="btnToggleAiPanel">設定</button>' +
+        "</div>" +
+      "</div>"
+    );
+  }
+  var keyNote = ai.has_owner_key
+    ? '<div style="font-size:0.71rem;color:#6EE7B7;margin-top:4px;">登録済キー：' + esc(ai.masked_key || "設定済") + "（変更する場合のみ上書き入力）</div>"
+    : '<div style="font-size:0.71rem;color:#CBD5E1;margin-top:4px;">Google AI Studioで取得したオーナー様のGemini APIキーを暗号化保存します。</div>';
+
+  return (
+    '<div class="note-mini-box open">' +
+      '<div class="note-mini-hdr">' +
+        '<span class="note-mini-title" style="color:#FDE68A;">🤖 AI機能設定（オーナー様Gemini API）</span>' +
+        '<button type="button" class="note-mini-btn" id="btnToggleAiPanel">閉じる</button>' +
+      "</div>" +
+      '<label class="ai-chk-row">' +
+        '<input type="checkbox" id="chkAiEnabled"' + (state.aiDraftEnabled ? " checked" : "") + ' />' +
+        "<span>AI下書き（3案）と自動英訳をONにする</span>" +
+      "</label>" +
+      '<input type="password" class="mini-in" id="inpAiKey" placeholder="' + (ai.has_owner_key ? "新しいAPIキーを入れる場合のみ入力" : "AIza...（オーナー様のGemini APIキー）") + '" value="' + esc(state.aiDraftKey) + '" />' +
+      keyNote +
+      '<div class="mini-acts">' +
+        '<button type="button" class="btn-send" id="btnSaveAiCfg" style="min-height:40px;padding:8px;font-size:0.82rem;">💾 AI設定を保存</button>' +
+        '<button type="button" class="note-mini-btn" id="btnClearAiCfg" style="min-height:40px;color:#FCA5A5;border-color:rgba(248,113,113,0.45);">🗑️ キー削除</button>' +
+      "</div>" +
+    "</div>"
+  );
+}
+
+function buildNoteTabHtml() {
+  var stamps = resolveStamps(state.site);
+  var aiOn = Boolean(state.aiConfig && state.aiConfig.enabled);
+
+  var stampsHtml = stamps.map(function(s, i) {
+    var hasText = Boolean(String(s.text || "").trim());
+    var dispLbl = String(s.label || "").trim() || ("マス " + (i + 1) + "（未設定）");
+    var dispTxt = hasText ? s.text : "下の「即投稿ボタンを編集」から文面を設定できます";
+    return (
+      '<button type="button" class="stamp-btn" data-stamp="' + i + '"' + (hasText ? "" : " disabled") + ">" +
+        '<span class="stamp-lbl">' + esc(dispLbl) + "</span>" +
+        '<span class="stamp-txt">' + esc(dispTxt) + "</span>" +
+      "</button>"
+    );
+  }).join("");
+
+  var activeHtml = state.activeNotes.length
+    ? state.activeNotes.slice(0, 5).map(function(n) {
+        var badge = n.mode === "season" ? "🌸 季節便り" : "⚡ 本日限定";
+        var exp = String(n.expires_date || "").slice(5).replace("-", "/");
+        var hm = String(n.created_at || "").slice(11, 16);
+        var likes = Number(n.likes || 0) > 0 ? " ｜ 👍 " + n.likes + "件" : "";
+        var enSub = n.body_en ? '<div class="active-en">🌐 EN: ' + esc(n.body_en) + "</div>" : "";
+        return (
+          '<div class="active-item">' +
+            '<div style="min-width:0;">' +
+              '<div style="font-size:0.9rem;font-weight:700;line-height:1.4;word-break:break-word;">' + esc(n.body) + "</div>" +
+              enSub +
+              '<div class="active-meta">' + badge + "（〜" + esc(exp) + "）｜ " + esc(hm) + likes + "</div>" +
+            "</div>" +
+            '<button class="btn-del" data-del="' + esc(n.id) + '">取消</button>' +
+          "</div>"
+        );
+      }).join("")
+    : '<div style="font-size:0.8rem;color:#94A3B8;">現在表示中のひと言はありません（書かない日は枠ごと自動で非表示です）。</div>';
+
+  var writeTitle = aiOn ? "③ 自由に書く（音声入力もOK・AI下書き可）" : "③ 自由に書く（音声入力もOK）";
+  var actionButtonsHtml = aiOn
+    ? '<div class="btn-row"><button class="btn-ai" id="btnAiDraft">✨ AIで3案</button><button class="btn-send" id="btnSend">📮 投稿する</button></div>'
+    : '<button class="btn-send" id="btnSend">📮 投稿する</button>';
+
+  var noteHint = aiOn
+    ? "💡 お客様スマホ画面のトップに表示されます（AI ONのため英語表示へも自動翻訳されます）。"
+    : "💡 お客様スマホ画面のトップに表示されます。営業状況やおすすめメニューなど気軽に書いてください。";
+
+  var seatQuickHtml =
+    '<div class="seat-quick-card">' +
+      '<div class="sec-title" style="color:#6EE7B7;margin-bottom:6px;">⚡ 今の空席速報（1タップ即投稿・翌朝自動消滅）</div>' +
+      '<div class="seat-quick-grid">' +
+        DINING_SEAT_QUICK.map(function(q, qi) {
+          return '<button type="button" class="seat-qbtn' + (q.isFull ? " full" : "") + '" data-seat-quick="' + qi + '">' + esc(q.label) + "</button>";
+        }).join("") +
+      "</div>" +
+    "</div>";
+
+  return (
+    (state.recentLikes > 0 ? '<div class="likes-banner">✨ 直近3日間のひと言に、お客様から「見たよ 👍」が ' + state.recentLikes + " 件届いています！</div>" : "") +
+    seatQuickHtml +
+    '<div class="card">' +
+      '<div class="sec-title">① 表示期間をえらぶ</div>' +
+      '<div class="mode-switch">' +
+        '<button class="mode-btn ' + (state.mode === "daily" ? "active" : "") + '" id="modeDaily">⚡ 今日だけ<br><span style="font-size:0.68rem;font-weight:500;">翌朝に自動消滅</span></button>' +
+        '<button class="mode-btn ' + (state.mode === "season" ? "active" : "") + '" id="modeSeason">🌸 季節便り<br><span style="font-size:0.68rem;font-weight:500;">30日間表示</span></button>' +
+      "</div>" +
+      '<div class="sec-title">② 1タップで即投稿（下の文面がそのまま届きます）</div>' +
+      '<div class="stamps">' + stampsHtml + "</div>" +
+    "</div>" +
+    '<div class="card">' +
+      '<div class="sec-title">' + writeTitle + "</div>" +
+      '<textarea class="txt-area" id="noteInput" maxlength="80" placeholder="例：本日のおすすめメニューや、今夜のお席の空き状況など"></textarea>' +
+      '<div class="char-row"><span>キーボードの🎤マイクボタンで音声入力できます</span><span id="charCnt">0 / 80</span></div>' +
+      actionButtonsHtml +
+      '<div class="note-hint">' + noteHint + "</div>" +
+      '<div class="draft-list" id="draftList"></div>' +
+    "</div>" +
+    '<div class="card"><div class="sec-title">📺 現在表示中のひと言</div>' + activeHtml + "</div>" +
+    buildStampsEditPanelHtml(stamps) +
+    buildAiConfigPanelHtml()
+  );
+}
+
+function bindNoteEvents() {
+  var stamps = resolveStamps(state.site);
+
+  document.getElementById("modeDaily").onclick = function() { if (!state.isSubmitting) { state.mode = "daily"; render(); } };
+  document.getElementById("modeSeason").onclick = function() { if (!state.isSubmitting) { state.mode = "season"; render(); } };
+
+  var inputEl = document.getElementById("noteInput");
+  var cntEl = document.getElementById("charCnt");
+  inputEl.oninput = function() { cntEl.textContent = inputEl.value.length + " / 80"; };
+
+  function setNoteDisabled(disabled, label) {
+    var nodes = document.querySelectorAll("[data-stamp], [data-seat-quick], #btnSend, #btnAiDraft, [data-del], #btnSaveStamps, #btnResetStamps, #btnSaveAiCfg, #btnClearAiCfg");
+    for (var i = 0; i < nodes.length; i++) nodes[i].disabled = disabled;
+    var sendBtn = document.getElementById("btnSend");
+    if (sendBtn) sendBtn.textContent = label || "📮 投稿する";
+  }
+
+  function submitText(text, optMode, optBodyEn) {
+    if (state.isSubmitting) return;
+    var clean = String(text || "").trim();
+    if (!clean) { showToast("文章を入力してください", true); return; }
+    state.isSubmitting = true;
+    setNoteDisabled(true, "投稿中...");
+    var noteObj = { body: clean, mode: optMode || state.mode, source: "mobile" };
+    if (optBodyEn) noteObj.body_en = String(optBodyEn).trim();
+    postApi({
+      action: "upsert",
+      note_title: state.noteTitle,
+      note: noteObj
+    }).then(function(res) {
+      if (res.data && res.data.ok) {
+        state.activeNotes = res.data.active_notes || [];
+        var tSt = res.data.translate_status || "";
+        var okNormal = (tSt === "ok" || tSt === "provided" || tSt === "ascii" || tSt === "no_api_key" || tSt === "ai_off");
+        showToast(okNormal ? "✅ 反映しました！（お客様スマホ画面へ表示）" : "✅ 投稿完了（※英訳スキップ: " + (tSt || "unknown") + "）", false);
+        state.isSubmitting = false;
+        render();
+      } else {
+        showToast((res.data && res.data.error) || "投稿に失敗しました", true);
+        state.isSubmitting = false;
+        setNoteDisabled(false);
+      }
+    }).catch(function() {
+      showToast("通信エラーが発生しました", true);
+      state.isSubmitting = false;
+      setNoteDisabled(false);
+    });
+  }
+
+  var sqNodes = document.querySelectorAll("[data-seat-quick]");
+  for (var qi = 0; qi < sqNodes.length; qi++) {
+    (function(btn) {
+      btn.onclick = function() {
+        if (btn.disabled) return;
+        var qItem = DINING_SEAT_QUICK[Number(btn.getAttribute("data-seat-quick"))];
+        if (qItem && qItem.ja) submitText(qItem.ja, "daily", qItem.en);
+      };
+    })(sqNodes[qi]);
+  }
+
+  var stampNodes = document.querySelectorAll("[data-stamp]");
+  for (var si = 0; si < stampNodes.length; si++) {
+    (function(btn) {
+      btn.onclick = function() {
+        if (btn.disabled) return;
+        var stItem = stamps[Number(btn.getAttribute("data-stamp"))];
+        if (stItem && stItem.text) submitText(stItem.text);
+      };
+    })(stampNodes[si]);
+  }
+  document.getElementById("btnSend").onclick = function() { submitText(inputEl.value); };
+
+  var aiBtn = document.getElementById("btnAiDraft");
+  if (aiBtn) {
+    aiBtn.onclick = function() {
+      if (state.isSubmitting) return;
+      var listEl = document.getElementById("draftList");
+      aiBtn.disabled = true;
+      aiBtn.textContent = "作成中...";
+      postApi({
+        action: "draft",
+        context: Object.assign({}, state.weatherCtx, { is_snow: false, mode: state.mode })
+      }).then(function(res) {
+        aiBtn.disabled = false;
+        aiBtn.textContent = "✨ AIで3案";
+        if (!res.data || !res.data.ok) {
+          showToast((res.data && res.data.error) || "下書きを取得できませんでした", true);
+          return;
+        }
+        var drafts = res.data.drafts || [];
+        if (!drafts.length) { showToast("下書きを取得できませんでした", true); return; }
+        listEl.innerHTML = drafts.map(function(d, i) {
+          return '<button type="button" class="draft-item" data-di="' + i + '"><div class="draft-lbl">' + esc(d.label) + '（タップで入力欄へ）</div><div class="draft-txt">' + esc(d.text) + "</div></button>";
+        }).join("");
+        var dNodes = listEl.querySelectorAll("[data-di]");
+        for (var j = 0; j < dNodes.length; j++) {
+          (function(el) {
+            el.onclick = function() {
+              inputEl.value = drafts[Number(el.getAttribute("data-di"))].text;
+              cntEl.textContent = inputEl.value.length + " / 80";
+              inputEl.focus();
+            };
+          })(dNodes[j]);
+        }
+      }).catch(function() {
+        aiBtn.disabled = false;
+        aiBtn.textContent = "✨ AIで3案";
+        showToast("通信エラーが発生しました", true);
+      });
+    };
+  }
+
+  var delNodes = document.querySelectorAll("[data-del]");
+  for (var dk = 0; dk < delNodes.length; dk++) {
+    (function(btn) {
+      btn.onclick = function() {
+        if (state.isSubmitting) return;
+        state.isSubmitting = true;
+        setNoteDisabled(true, "処理中...");
+        postApi({ action: "delete", note_id: btn.getAttribute("data-del") }).then(function(res) {
+          if (res.data && res.data.ok) {
+            state.activeNotes = res.data.active_notes || [];
+            showToast("🗑️ 取り消しました", false);
+            state.isSubmitting = false;
+            render();
+          } else {
+            showToast((res.data && res.data.error) || "取り消しに失敗しました", true);
+            state.isSubmitting = false;
+            setNoteDisabled(false);
+          }
+        }).catch(function() {
+          showToast("通信エラーが発生しました", true);
+          state.isSubmitting = false;
+          setNoteDisabled(false);
+        });
+      };
+    })(delNodes[dk]);
+  }
+
+  // 即投稿4マス編集パネル
+  var toggleStBtn = document.getElementById("btnToggleStampsPanel");
+  if (toggleStBtn) {
+    toggleStBtn.onclick = function() {
+      state.stampsPanelOpen = !state.stampsPanelOpen;
+      if (state.stampsPanelOpen) {
+        state.stampsDraft = resolveStamps(state.site).map(function(x) { return { label: x.label, text: x.text }; });
+      }
+      render();
+    };
+  }
+  if (state.stampsPanelOpen) {
+    document.querySelectorAll("[data-se-lbl]").forEach(function(el) {
+      el.oninput = function() {
+        var idx = Number(el.getAttribute("data-se-lbl"));
+        if (state.stampsDraft[idx]) state.stampsDraft[idx].label = el.value;
+      };
+    });
+    document.querySelectorAll("[data-se-txt]").forEach(function(el) {
+      el.oninput = function() {
+        var idx = Number(el.getAttribute("data-se-txt"));
+        if (state.stampsDraft[idx]) state.stampsDraft[idx].text = el.value;
+      };
+    });
+    var saveStBtn = document.getElementById("btnSaveStamps");
+    if (saveStBtn) {
+      saveStBtn.onclick = function() {
+        if (state.isSubmitting) return;
+        state.isSubmitting = true;
+        setNoteDisabled(true, "保存中...");
+        postApi({ action: "save_stamps", quick_stamps: state.stampsDraft }).then(function(res) {
+          state.isSubmitting = false;
+          if (res.data && res.data.ok) {
+            state.customStamps = res.data.quick_stamps;
+            state.stampsPanelOpen = false;
+            showToast("✅ 即投稿ボタン（4マス）を保存しました", false);
+          } else {
+            showToast((res.data && res.data.error) || "保存に失敗しました", true);
+          }
+          render();
+        }).catch(function() { state.isSubmitting = false; showToast("通信エラーが発生しました", true); render(); });
+      };
+    }
+    var resetStBtn = document.getElementById("btnResetStamps");
+    if (resetStBtn) {
+      resetStBtn.onclick = function() {
+        if (state.isSubmitting) return;
+        if (!window.confirm("即投稿ボタン（4マス）を初期設定へ戻しますか？")) return;
+        state.isSubmitting = true;
+        setNoteDisabled(true, "処理中...");
+        postApi({ action: "save_stamps", reset: true }).then(function(res) {
+          state.isSubmitting = false;
+          if (res.data && res.data.ok) {
+            state.customStamps = null;
+            state.stampsPanelOpen = false;
+            showToast("↩ 初期設定へ戻しました", false);
+          } else {
+            showToast((res.data && res.data.error) || "リセットに失敗しました", true);
+          }
+          render();
+        }).catch(function() { state.isSubmitting = false; showToast("通信エラーが発生しました", true); render(); });
+      };
+    }
+  }
+
+  // AI設定パネル
+  var toggleAiBtn = document.getElementById("btnToggleAiPanel");
+  if (toggleAiBtn) {
+    toggleAiBtn.onclick = function() {
+      state.aiPanelOpen = !state.aiPanelOpen;
+      if (state.aiPanelOpen) {
+        state.aiDraftEnabled = Boolean(state.aiConfig && state.aiConfig.enabled);
+        state.aiDraftKey = "";
+      }
+      render();
+    };
+  }
+  if (state.aiPanelOpen) {
+    var chkAi = document.getElementById("chkAiEnabled");
+    var inpAi = document.getElementById("inpAiKey");
+    if (chkAi) chkAi.onchange = function() { state.aiDraftEnabled = chkAi.checked; };
+    if (inpAi) inpAi.oninput = function() { state.aiDraftKey = inpAi.value; };
+
+    var saveAiBtn = document.getElementById("btnSaveAiCfg");
+    if (saveAiBtn) {
+      saveAiBtn.onclick = function() {
+        if (state.isSubmitting) return;
+        state.isSubmitting = true;
+        setNoteDisabled(true, "保存中...");
+        postApi({ action: "save_ai_config", enabled: state.aiDraftEnabled, api_key: state.aiDraftKey }).then(function(res) {
+          state.isSubmitting = false;
+          if (res.data && res.data.ok) {
+            state.aiConfig = res.data.ai_config || state.aiConfig;
+            state.aiDraftKey = "";
+            state.aiPanelOpen = false;
+            showToast(state.aiConfig.enabled ? "✅ AI機能をONにしました" : "✅ AI機能をOFFにしました", false);
+          } else {
+            showToast((res.data && res.data.error) || "AI設定の保存に失敗しました", true);
+          }
+          render();
+        }).catch(function() { state.isSubmitting = false; showToast("通信エラーが発生しました", true); render(); });
+      };
+    }
+    var clearAiBtn = document.getElementById("btnClearAiCfg");
+    if (clearAiBtn) {
+      clearAiBtn.onclick = function() {
+        if (state.isSubmitting) return;
+        if (!window.confirm("登録したオーナー様のGemini APIキーを削除し、AI機能をOFFに戻しますか？")) return;
+        state.isSubmitting = true;
+        setNoteDisabled(true, "処理中...");
+        postApi({ action: "save_ai_config", clear_key: true }).then(function(res) {
+          state.isSubmitting = false;
+          if (res.data && res.data.ok) {
+            state.aiConfig = res.data.ai_config || { enabled: false, source: "off", has_owner_key: false, masked_key: "" };
+            state.aiDraftKey = "";
+            state.aiDraftEnabled = false;
+            state.aiPanelOpen = false;
+            showToast("🗑️ APIキーを削除しAIをOFFにしました", false);
+          } else {
+            showToast((res.data && res.data.error) || "削除に失敗しました", true);
+          }
+          render();
+        }).catch(function() { state.isSubmitting = false; showToast("通信エラーが発生しました", true); render(); });
+      };
+    }
+  }
+}
+
+function render() {
+  var bodyHtml = state.activeTab === "cal" ? '<div id="diningOwnerSlot"></div>' : buildNoteTabHtml();
+  var ownerShareUrl = location.origin + "/owner/" + encodeURIComponent(slug) + "/?k=" + encodeURIComponent(token);
+  var qrSvg = state.staffQrOpen ? buildOfflineQrSvg(ownerShareUrl) : "";
+  var qrInnerHtml = qrSvg
+    ? '<div class="staff-qr-wrap">' + qrSvg + "</div>"
+    : '<div style="font-size:0.74rem;color:#CBD5E1;padding:10px;">URLが長いため下のコピーボタンから共有してください</div>';
+
+  var staffQrBoxHtml =
+    '<div class="note-mini-box" style="margin-top:9px;border-color:rgba(251,191,36,0.42);">' +
+      '<div class="note-mini-hdr">' +
+        '<span class="note-mini-title" style="color:#FDE68A;">🔑 スタッフ共有用QR（オフライン生成）</span>' +
+        '<button type="button" class="note-mini-btn" id="btnToggleStaffQr">' + (state.staffQrOpen ? "閉じる" : "QR表示") + "</button>" +
+      "</div>" +
+      (state.staffQrOpen
+        ? '<div style="margin-top:9px;text-align:center;">' +
+            '<div style="font-size:0.72rem;color:#FECACA;background:rgba(127,29,29,0.45);border:1px solid rgba(248,113,113,0.45);border-radius:8px;padding:7px 9px;margin-bottom:9px;line-height:1.45;text-align:left;">' +
+              '⚠️ <b>鍵付きの管理画面QRです（端末内で安全に生成・外部送信なし）。</b>信頼できるスタッフのスマホにだけ読み取らせ、「ホーム画面に追加」で登録してください。' +
+            "</div>" +
+            qrInnerHtml +
+            '<button type="button" class="note-mini-btn" id="btnCopyOwnerUrl" style="display:block;width:100%;margin-top:9px;padding:9px;font-size:0.78rem;">📋 オーナーURLをコピー</button>' +
+          "</div>"
+        : "") +
+    "</div>";
+
+  appEl.innerHTML =
+    buildHeaderAndTabsHtml() +
+    bodyHtml +
+    '<a class="link-guest" href="/p/' + encodeURIComponent(slug) + '/">📱 お客様スマホ画面を確認する ↗</a>' +
+    staffQrBoxHtml;
+
+  var hdrRefBtn = document.getElementById("btnHdrRefresh");
+  if (hdrRefBtn) hdrRefBtn.onclick = refreshAllOwnerData;
+
+  var sqBtn = document.getElementById("btnToggleStaffQr");
+  if (sqBtn) sqBtn.onclick = function() { state.staffQrOpen = !state.staffQrOpen; render(); };
+
+  var cpOwnerBtn = document.getElementById("btnCopyOwnerUrl");
+  if (cpOwnerBtn) {
+    cpOwnerBtn.onclick = function() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ownerShareUrl).then(function() {
+          showToast("📋 オーナーURLをコピーしました", false);
+        }).catch(function() {});
+      }
+    };
+  }
+
+  document.getElementById("tabNote").onclick = function() {
+    if (state.activeTab !== "note") { state.activeTab = "note"; render(); }
+  };
+  document.getElementById("tabCal").onclick = function() {
+    if (state.activeTab !== "cal") { state.activeTab = "cal"; render(); }
+  };
+
+  if (state.activeTab === "cal") {
+    if (window.BiyoriDiningOwner) {
+      window.BiyoriDiningOwner.mount({ slug: slug, token: token, site: state.site, showToast: showToast });
+    }
+  } else {
+    bindNoteEvents();
+  }
+}
+
+function boot() {
+  if (!slug || !token) {
+    appEl.innerHTML = '<div class="err-box">🔑 オーナー専用QRコードからアクセスしてください。</div>';
+    return;
+  }
+  fetch("/sites/" + slug + ".json?v=" + Math.floor(Date.now() / 300000))
+    .then(function(sRes) {
+      if (!sRes.ok) throw new Error("site not found");
+      return sRes.json();
+    })
+    .then(function(siteData) {
+      state.site = siteData;
+      state.noteTitle = siteData.note_title || "店主のひと言";
+      return postApi({ action: "verify" });
+    })
+    .then(function(verify) {
+      if (!verify || !verify.data || !verify.data.ok) {
+        var stCode = (verify && verify.status) ? " [HTTP " + verify.status + "]" : "";
+        var errMsg = ((verify && verify.data && verify.data.error) || "認証に失敗しました。管理画面のQRコードを再度読み込んでください。") + stCode;
+        appEl.innerHTML = '<div class="err-box">🔒 ' + esc(errMsg) + "</div>";
+        return null;
+      }
+      state.activeNotes = verify.data.active_notes || [];
+      state.recentLikes = Number(verify.data.recent_likes || 0);
+      if (verify.data.note_title) state.noteTitle = verify.data.note_title;
+      state.customStamps = Array.isArray(verify.data.quick_stamps) ? verify.data.quick_stamps : null;
+      if (verify.data.ai_config) state.aiConfig = verify.data.ai_config;
+
+      return fetchWeatherBrief(state.site).then(function(wCtx) {
+        state.weatherCtx = wCtx || {};
+        var initD = new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000);
+        state.lastUpdatedHm = String(initD.getHours()).padStart(2, "0") + ":" + String(initD.getMinutes()).padStart(2, "0");
+        render();
+      });
+    })
+    .catch(function() {
+      appEl.innerHTML = '<div class="err-box">店舗データ（' + esc(slug) + "）が見つかりません。</div>";
+    });
+}
+
+boot();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(function() {});
+}
+</script>
+
+</body>
+</html>
